@@ -1,0 +1,230 @@
+{
+ "source_history": "US Census Bureau/BEA FT-900 Exhibit 6 (September 2026 release, 4 Nov 2026)",
+ "source_history_url": "https://www.census.gov/foreign-trade/Press-Release/current_press_release/index.html",
+ "source_latest": "US Census Bureau, Advance economic indicators: October 2026 (27 Nov 2026), via FRED release table",
+ "source_latest_url": "https://fred.stlouisfed.org/release/tables?eid=205504&rid=435",
+ "next_release": "Full October FT-900 on 8 Dec 2026 (US), 9 Dec NZT; November advance later in December",
+ "fetched": "2026-12-07",
+ "series": [
+  {
+   "month": "2025-01",
+   "imports_bn": 323.8,
+   "capital_bn": 88.8,
+   "consumer_bn": 75.9,
+   "capital_share": 27.4,
+   "consumer_share": 23.4,
+   "goods_deficit_bn": 151.7,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-02",
+   "imports_bn": 321.5,
+   "capital_bn": 89.7,
+   "consumer_bn": 78.6,
+   "capital_share": 27.9,
+   "consumer_share": 24.4,
+   "goods_deficit_bn": 144.9,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-03",
+   "imports_bn": 340.1,
+   "capital_bn": 93.1,
+   "consumer_bn": 101.6,
+   "capital_share": 27.4,
+   "consumer_share": 29.9,
+   "goods_deficit_bn": 158.7,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-04",
+   "imports_bn": 274.7,
+   "capital_bn": 90.5,
+   "consumer_bn": 69.1,
+   "capital_share": 32.9,
+   "consumer_share": 25.2,
+   "goods_deficit_bn": 85.5,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-05",
+   "imports_bn": 272.7,
+   "capital_bn": 89.9,
+   "consumer_bn": 65.5,
+   "capital_share": 33.0,
+   "consumer_share": 24.0,
+   "goods_deficit_bn": 91.5,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-06",
+   "imports_bn": 262.6,
+   "capital_bn": 91.3,
+   "consumer_bn": 57.6,
+   "capital_share": 34.8,
+   "consumer_share": 22.0,
+   "goods_deficit_bn": 84.2,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-07",
+   "imports_bn": 279.8,
+   "capital_bn": 95.4,
+   "consumer_bn": 58.8,
+   "capital_share": 34.1,
+   "consumer_share": 21.0,
+   "goods_deficit_bn": 101.3,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-08",
+   "imports_bn": 262.8,
+   "capital_bn": 92.8,
+   "consumer_bn": 55.7,
+   "capital_share": 35.3,
+   "consumer_share": 21.2,
+   "goods_deficit_bn": 85.2,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-09",
+   "imports_bn": 268.4,
+   "capital_bn": 88.8,
+   "consumer_bn": 67.4,
+   "capital_share": 33.1,
+   "consumer_share": 25.1,
+   "goods_deficit_bn": 82.7,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-10",
+   "imports_bn": 256.6,
+   "capital_bn": 95.2,
+   "consumer_bn": 52.7,
+   "capital_share": 37.1,
+   "consumer_share": 20.5,
+   "goods_deficit_bn": 61.4,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-11",
+   "imports_bn": 271.0,
+   "capital_bn": 102.6,
+   "consumer_bn": 60.4,
+   "capital_share": 37.9,
+   "consumer_share": 22.3,
+   "goods_deficit_bn": 86.8,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2025-12",
+   "imports_bn": 280.6,
+   "capital_bn": 108.8,
+   "consumer_bn": 57.1,
+   "capital_share": 38.8,
+   "consumer_share": 20.3,
+   "goods_deficit_bn": 100.6,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-01",
+   "imports_bn": 273.0,
+   "capital_bn": 110.8,
+   "consumer_bn": 51.6,
+   "capital_share": 40.6,
+   "consumer_share": 18.9,
+   "goods_deficit_bn": 79.0,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-02",
+   "imports_bn": 287.0,
+   "capital_bn": 118.2,
+   "consumer_bn": 54.0,
+   "capital_share": 41.2,
+   "consumer_share": 18.8,
+   "goods_deficit_bn": 81.7,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-03",
+   "imports_bn": 296.6,
+   "capital_bn": 119.9,
+   "consumer_bn": 56.6,
+   "capital_share": 40.4,
+   "consumer_share": 19.1,
+   "goods_deficit_bn": 85.1,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-04",
+   "imports_bn": 302.3,
+   "capital_bn": 126.9,
+   "consumer_bn": 56.3,
+   "capital_share": 42.0,
+   "consumer_share": 18.6,
+   "goods_deficit_bn": 82.2,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-05",
+   "imports_bn": 314.5,
+   "capital_bn": 128.0,
+   "consumer_bn": 59.8,
+   "capital_share": 40.7,
+   "consumer_share": 19.0,
+   "goods_deficit_bn": 105.3,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-06",
+   "imports_bn": 306.7,
+   "capital_bn": 125.9,
+   "consumer_bn": 57.7,
+   "capital_share": 41.0,
+   "consumer_share": 18.8,
+   "goods_deficit_bn": 101.1,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-07",
+   "imports_bn": 318.7,
+   "capital_bn": 140.3,
+   "consumer_bn": 58.0,
+   "capital_share": 44.0,
+   "consumer_share": 18.2,
+   "goods_deficit_bn": 118.9,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-08",
+   "imports_bn": 336.2,
+   "capital_bn": 146.4,
+   "consumer_bn": 57.5,
+   "capital_share": 43.5,
+   "consumer_share": 17.1,
+   "goods_deficit_bn": 132.1,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-09",
+   "imports_bn": 344.2,
+   "capital_bn": 158.0,
+   "consumer_bn": 59.8,
+   "capital_share": 45.9,
+   "consumer_share": 17.4,
+   "goods_deficit_bn": 135.1,
+   "basis": "Census basis, seasonally adjusted"
+  },
+  {
+   "month": "2026-10",
+   "imports_bn": 365.3,
+   "capital_bn": 171.4,
+   "consumer_bn": 61.4,
+   "capital_share": 46.9,
+   "consumer_share": 16.8,
+   "goods_deficit_bn": 149.5,
+   "basis": "Census basis, seasonally adjusted, advance estimate"
+  }
+ ]
+}
