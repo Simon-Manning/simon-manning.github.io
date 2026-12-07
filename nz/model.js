@@ -121,7 +121,7 @@ const CHARTS=[
  ['c_gpc','Real GDP per head (quarterly, chain-volume NZ$)','NZ$',['gdp_per_capita'],M=>{const s=D.gdp_per_capita.series['Real GDP per capita'];return[ds('Real GDP per head',xy(s),C.g),ds('Scenario',pl(s,M,r=>r.gpc),C.g,1)]}],
  ['c_ca','Current account balance (% of GDP)','% GDP',['current_account'],M=>{const s=D.current_account.series['Current account % GDP'];return[ds('Current account',xy(s),C.k),ds('Scenario',pr(s,M,r=>r.ca),C.k,1)]}],
  ['c_un','Unemployment rate (%)','%',['unemployment'],M=>{const s=D.unemployment.series['Unemployment rate'];return[ds('Unemployment',xy(s),C.r),ds('Scenario',pr(s,M,r=>r.u),C.r,1)]}],
- ['c_rw','Wages vs CPI (annual %)','%',['wages'],M=>{const W=D.wages.series,w=W['QES avg hourly earnings'],c=W['CPI inflation'],r=W['Real wage growth (QES - CPI)'];return[ds('Wages (QES)',xy(w),C.b),ds('CPI',xy(c),C.o),ds('Real wage growth',xy(r),C.k,0,{borderWidth:2.5}),ds('Wages scen.',pr(w,M,q=>q.w),C.b,1),ds('CPI scen.',pr(c,M,q=>q.cpi),C.o,1),ds('Real scen.',pr(r,M,q=>q.rw),C.k,1)]},null,'wide']];
+ ['c_rw','Real wage growth (annual %)','%',['wages'],M=>{const r=D.wages.series['Real wage growth (QES - CPI)'];return[ds('Real wage growth',xy(r),C.k),ds('Scenario',pr(r,M,q=>q.rw),C.k,1)]},null,'wide']];
 // ---------- Annual history (June years) ----------
 function hist(){const J=(s,y)=>at(s,y+'-06');const dh=debtHist();const out=[];
  for(let y=2016;y<=2026;y++){const d=J(dh,y),d0=J(dh,y-1),u=J(D.unemployment.series['Unemployment rate'],y),u0=J(D.unemployment.series['Unemployment rate'],y-1);
