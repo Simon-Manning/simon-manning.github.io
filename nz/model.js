@@ -218,11 +218,12 @@ function buildCapEffChart(){
  const wbLink2='https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS';
  const wbDate=d.release2&&d.release2.release_date?new Date(d.release2.release_date+'T00:00').toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'}):'n/a';
  const snzDate=d.release_date?new Date(d.release_date+'T00:00').toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'}):'n/a';
- box.insertAdjacentHTML('beforeend',`<div class="card full" id="card_capeff"><h3>Capital efficiency: 5-year rolling real GDP growth ÷ GFCF share of GDP (inverse ICOR)</h3><div class="cw"><canvas id="c_capeff"></canvas></div><p class="cite">Method: 5-yr mean real GDP growth ÷ 5-yr mean nominal GFCF (% GDP). Higher = more output growth per unit invested. Negative-growth years stay defined (ICOR diverges). NZ Stats NZ is year ended March (to 2025–26, 2014–26 revised); World Bank is annual (NZL, USA, CHN to 2024; AUS to 2025; WB indexes NZ Mar-yr t/t+1 as t). Sources: <a href="${d.release_url}">${d.release}</a> (${snzDate}); World Bank WDI <a href="${wbLink1}">GDP growth</a> &amp; <a href="${wbLink2}">GFCF % GDP</a> (${wbDate}).</p></div>`);
+ box.insertAdjacentHTML('beforeend',`<div class="card full" id="card_capeff"><h3>Capital efficiency: 5-year rolling real GDP growth ÷ GFCF share of GDP (inverse ICOR)</h3><div class="cw"><canvas id="c_capeff"></canvas></div><p class="cite">Method: 5-yr mean real GDP growth ÷ 5-yr mean nominal GFCF (% GDP). Higher = more output growth per unit invested. Negative-growth years stay defined (ICOR diverges). NZ is Stats NZ year ended March (to 2025–26, 2014–26 revised). Comparison series are World Bank annual (USA, CHN to 2024; AUS to 2025). Sources: <a href="${d.release_url}">${d.release}</a> (${snzDate}); World Bank WDI <a href="${wbLink1}">GDP growth</a> &amp; <a href="${wbLink2}">GFCF % GDP</a> (${wbDate}).</p></div>`);
  const pt=(s,lbl)=>s.filter(p=>+p[0].slice(0,4)>=1983).map(p=>{const y=+p[0].slice(0,4),m=p[0].slice(5,7);return{x:t(p[0]),y:p[1],lbl:m=='03'?`${y-4}–${String(y).slice(2)} Mar`:`${y-4}–${String(y).slice(2)}`}});
+ const snz=pt(S['NZ (Stats NZ, Mar yrs)']);
+ const lastDot=c=>c.dataIndex===snz.length-1?4:0;
  const dsList=[
-  ds('NZ (Stats NZ, Mar yrs)',pt(S['NZ (Stats NZ, Mar yrs)']),C.k,0,{borderWidth:2.6}),
-  ds('NZ (World Bank)',pt(S['NZ (World Bank)']),'#666',0,{borderDash:[5,4],borderWidth:1.8}),
+  ds('NZ (Stats NZ, Mar yrs)',snz,C.k,0,{borderWidth:2.6,pointStyle:'circle',pointRadius:lastDot,pointHoverRadius:lastDot,pointBorderWidth:0,pointHoverBorderWidth:0}),
   ds('US (World Bank)',pt(S['US (World Bank)']),C.b,0,{borderWidth:2.2}),
   ds('China (World Bank)',pt(S['China (World Bank)']),C.r,0,{borderWidth:2.2}),
   ds('Australia (World Bank)',pt(S['Australia (World Bank)']),C.g,0,{borderWidth:2.2})
