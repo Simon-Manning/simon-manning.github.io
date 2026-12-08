@@ -282,6 +282,10 @@ theorem sector_sums_are_computed : sectorSumRows.all (fun (_, ks, _, tot, _) => 
 theorem sector_sums_nonzero : sectorSumRows.all (fun (_, _, _, tot, _) => tot != 0) = true := by decide +kernel
 theorem sector_sums_gdp_share_within_half_percent : sectorSumRows.all (fun (_, _, kg, tot, _) => decide (200 * (if tot < 0 then -tot else tot) ≤ yeGdp kg.toNat)) = true := by decide +kernel
 theorem sector_sums_quarterly_max : (secQ.map (fun s => if s.total < 0 then -s.total else s.total)).foldl max 0 = 3482 := by decide +kernel
+/-- Stats NZ published statistical discrepancy (consolidated accounts table 1.1, B98), quarterly, NZ$ million. -/
+def b98Q : List Int := [(-194 : Int), 1750, 358, (-1845 : Int), (-91 : Int), 1860, 242, (-1899 : Int), (-2 : Int), 2149, 134, (-2114 : Int), 48, 2475, (-48 : Int), (-2160 : Int), (-70 : Int), 2792, (-208 : Int), (-2467 : Int), (-107 : Int), 2878, (-24 : Int), (-2444 : Int), (-243 : Int), 3390, (-149 : Int), (-2907 : Int), (-549 : Int), 3484, (-77 : Int), (-2778 : Int), (-701 : Int), 3162, 254, (-2423 : Int), (-661 : Int), 3113, 149, (-2152 : Int), 164]
+/-- The sector balances sum exactly to Stats NZ's published statistical discrepancy within NZ$2m rounding in every quarter: the gap is a published item, not an error. -/
+theorem sector_sum_is_published_discrepancy : ((secQ.zip b98Q).all (fun (s, d) => within 2 s.total d)) = true := by decide +kernel
 theorem sector_sums_quarterly_never_zero : (secQ.filter (fun s => s.total == 0)).length = 0 := by decide +kernel
 
 /-- NZ Economy Explorer current-account chart data (nz/data/current_account.json, % of GDP, 46 quarters) equals the Stats NZ CSV series BOPQ.S06AR00CABTOGDP in the 46 quarters found there -/

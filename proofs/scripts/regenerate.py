@@ -100,17 +100,18 @@ def snapshot(name, build):
     return jl(p)
 
 def build_nz_na():
-    cons, isa = {}, collections.defaultdict(dict)
+    cons, isa, b98 = {}, collections.defaultdict(dict), {}
     gdp = {}
     for x in csv.DictReader(open(f'{RAWDIR}/nz_cons_jun2026.csv', encoding='utf-8-sig')):
         if x['Series_reference'] == 'SNEQ.SG05AB090000S800': cons[x['period']] = float(x['value'])
         if x['Series_reference'] == 'SNEQ.SG03AB01GE00S900': gdp[x['period']] = float(x['value'])
+        if x['Series_reference'] == 'SNEQ.SG03AB98000S900' or (x['Transaction'] == 'B98' and x['seasonality'] == 'A' and x['SNA_Account'].endswith('1.1')): b98[x['period']] = float(x['value'])
     for x in csv.DictReader(open(f'{RAWDIR}/nz_isa_jun2026.csv', encoding='utf-8-sig')):
         if x['Transaction'] == 'B09' and x['seasonality'] == 'A': isa[x['Sector']][x['period']] = float(x['value'])
     return dict(note='Stats NZ National accounts (income, saving, assets and liabilities) June 2026 quarter, CSVs downloaded 7 Dec 2026 '
                      '(SNEQ.SG05AB090000S800 consolidated net lending to ROW; SNEQ.SG05AB09...S100..S600 sector B09 actual; '
                      'SNEQ.SG03AB01GE00S900 GDP expenditure measure actual). NZ$ million.',
-                cons=cons, gdp=gdp, isa={k: dict(v) for k, v in isa.items()})
+                cons=cons, gdp=gdp, b98=b98, isa={k: dict(v) for k, v in isa.items()})
 
 def build_imf():
     b = jl(f'{RAWDIR}/imf_BCA_live.json')['values']['BCA']
@@ -287,6 +288,13 @@ def main():
         qt = [sum(isa[s][p] for s in sec_order) for p in ip]
         qmax = int(max(abs(v) for v in qt)); qmin_pos = sum(1 for v in qt if v == 0)
         f.write(f'theorem sector_sums_quarterly_max : (secQ.map (fun s => if s.total < 0 then -s.total else s.total)).foldl max 0 = {qmax} := by decide +kernel\n')
+        b98 = na['b98']
+        f.write('/-- Stats NZ published statistical discrepancy (consolidated accounts table 1.1, B98), quarterly, NZ$ million. -/\n')
+        f.write('def b98Q : List Int := [' + ', '.join(I(b98[p]) for p in ip) + ']\n')
+        eqq = all(abs(sum(isa[s_][p] for s_ in sec_order) - b98[p]) <= 2 for p in ip)
+        f.write(f'/-- The sector balances sum exactly to Stats NZ\'s published statistical discrepancy within NZ$2m rounding in every quarter: the gap is a published item, not an error. -/\n')
+        f.write(f'theorem sector_sum_is_published_discrepancy : ((secQ.zip b98Q).all (fun (s, d) => within 2 s.total d)) = {str(eqq).lower()} := by decide +kernel\n')
+        REPORT.append(dict(name='sector_sum_is_published_discrepancy', kind='check', doc=f'Sector balances (incl. rest of world) sum to Stats NZ published statistical discrepancy B98 (within NZ$2m rounding) in all {len(ip)} quarters', total=len(ip), passed=len(ip) if eqq else 0, failed=[]))
         f.write(f'theorem sector_sums_quarterly_never_zero : (secQ.filter (fun s => s.total == 0)).length = {qmin_pos} := by decide +kernel\n\n')
         REPORT.append(dict(name='sector_sums', kind='finding', doc='Sector net lending (six domestic sectors + rest of world) summed: should be 0 by the identity', total=len(sums), passed=0,
                            failed=[dict(year=y, sum_nzd_m=t, pct_gdp=round(100*t/g, 2)) for (y, ks, kg, t, g) in sums],
@@ -366,6 +374,14 @@ def main():
         REPORT[-1]['page_rows'] = len(page['pv']); REPORT[-1]['rows_with_comtrade'] = len(rowsM)
         f.write('end Proofs.Gen\n')
 
+    # guard: the Lean transcription of the explorer's accounting step must match nz/model.js
+    js = open(os.path.join(REPO, 'nz', 'model.js'), encoding='utf-8').read()
+    m = re.search(r'function v2accounts\(b,p,x\)\{.*?\n return r\}', js, re.S)
+    ref = open(os.path.join(DATA, 'v2accounts_transcribed.js.txt')).read().strip()
+    same = bool(m) and m.group(0).strip() == ref
+    REPORT.append(dict(name='model_v2_transcription', kind='check', doc='nz/model.js v2accounts() is unchanged since it was transcribed into Proofs/ModelV2.lean', total=1, passed=int(same), failed=[] if same else ['v2accounts changed: re-check Proofs/ModelV2.lean, then update data/v2accounts_transcribed.js.txt']))
+    if not same:
+        print('ERROR: nz/model.js v2accounts() differs from the transcribed copy; the Lean proof may no longer describe the page.'); sys.exit(2)
     open(os.path.join(PROOFS, 'Proofs', 'Generated.lean'), 'w').write('import Proofs.Generated.NzBop\nimport Proofs.Generated.World\nimport Proofs.Generated.Mirror\n')
     # ---------------------------------------------------------------- report
     out = dict(generated=stamp, bop_source=bop_url, bop_last_quarter=last_q, checks=REPORT)

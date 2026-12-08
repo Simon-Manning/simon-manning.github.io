@@ -14,3 +14,9 @@ open Proofs Proofs.Gen
 #print axioms page_waterfall_all
 #print axioms sector_sums_nonzero
 #print axioms weo_country_sum
+#print axioms Proofs.ModelV2.sectors_sum_zero
+#print axioms Proofs.ModelV2.ca_eq_S_minus_I
+#print axioms Proofs.ModelV2.ca_eq_trade
+#print axioms Proofs.ModelV2.label_sound
+#print axioms Proofs.ModelV2.model_label_sound
+#print axioms sector_sum_is_published_discrepancy

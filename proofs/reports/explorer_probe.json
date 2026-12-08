@@ -65,7 +65,8 @@
     "ocr": 0.25,
     "prod": 2.5,
     "ai": 2,
-    "tot": -8
+    "tot": -8,
+    "fis": 0
    },
    "rows": [
     {
@@ -104,7 +105,8 @@
     "ocr": 0.25,
     "prod": 2.5,
     "ai": 2,
-    "tot": -4
+    "tot": -4,
+    "fis": 0
    },
    "rows": [
     {
@@ -143,7 +145,8 @@
     "ocr": 0.25,
     "prod": 2.5,
     "ai": 2,
-    "tot": 0
+    "tot": 0,
+    "fis": 0
    },
    "rows": [
     {
@@ -183,6 +186,7 @@
   "prod": 0.8,
   "ai": 2.4,
   "tot": 0,
+  "fis": 0,
   "note": "terms of trade default set to 0 here (the page computes a fuel-normalised default from data)"
  },
  "default_run": [
@@ -226,5 +230,191 @@
    "reversion": -0.129,
    "tot": 0
   }
- ]
+ ],
+ "v2": {
+  "grid_points": 15625,
+  "years_checked": 6,
+  "sliders_added": {
+   "fis": [
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1
+   ]
+  },
+  "max_abs_ca_minus_trade_and_income_route": 1.021405182655144e-14,
+  "max_abs_sum_private_government_foreign": 0,
+  "max_abs_ca_minus_S_minus_I": 3.552713678800501e-15,
+  "share_of_ca_movement_with_no_matching_domestic_variable": 0,
+  "deficit_years": 91174,
+  "label_counts": {
+   "Government": 43335,
+   "Households": 22518,
+   "Surplus": 2576,
+   "Business": 25321
+  },
+  "label_not_a_borrower_when_deficit": 0,
+  "neither_labels": 0,
+  "default_comparison": [
+   {
+    "k": 1,
+    "ca_v1": -3.2,
+    "ca_v2": -2.98,
+    "u_v1": 5.81,
+    "u_v2": 5.91,
+    "debt_v1": 87.7,
+    "debt_v2": 88,
+    "Bh": 0.31,
+    "Bb": 0.68,
+    "Bg": -3.97,
+    "label_v2": "Government"
+   },
+   {
+    "k": 2,
+    "ca_v1": -3.26,
+    "ca_v2": -2.81,
+    "u_v1": 5.88,
+    "u_v2": 6.08,
+    "debt_v1": 88.2,
+    "debt_v2": 88.9,
+    "Bh": -0.22,
+    "Bb": 0.43,
+    "Bg": -3.02,
+    "label_v2": "Government"
+   },
+   {
+    "k": 3,
+    "ca_v1": -3.36,
+    "ca_v2": -2.7,
+    "u_v1": 5.92,
+    "u_v2": 6.23,
+    "debt_v1": 88.8,
+    "debt_v2": 90,
+    "Bh": -0.66,
+    "Bb": 0.2,
+    "Bg": -2.23,
+    "label_v2": "Government"
+   },
+   {
+    "k": 4,
+    "ca_v1": -3.47,
+    "ca_v2": -2.69,
+    "u_v1": 5.94,
+    "u_v2": 6.32,
+    "debt_v1": 89.5,
+    "debt_v2": 91,
+    "Bh": -0.96,
+    "Bb": 0.05,
+    "Bg": -1.78,
+    "label_v2": "Government"
+   },
+   {
+    "k": 5,
+    "ca_v1": -3.58,
+    "ca_v2": -2.67,
+    "u_v1": 5.93,
+    "u_v2": 6.41,
+    "debt_v1": 90.4,
+    "debt_v2": 92.3,
+    "Bh": -1.24,
+    "Bb": -0.11,
+    "Bg": -1.32,
+    "label_v2": "Government"
+   },
+   {
+    "k": 6,
+    "ca_v1": -3.69,
+    "ca_v2": -2.81,
+    "u_v1": 5.91,
+    "u_v2": 6.39,
+    "debt_v1": 91.2,
+    "debt_v2": 93.3,
+    "Bh": -1.33,
+    "Bb": -0.13,
+    "Bg": -1.34,
+    "label_v2": "Government"
+   }
+  ],
+  "example_old_neither_case": [
+   {
+    "k": 1,
+    "ca_v1": -3.89,
+    "ca_v2": -2.45,
+    "u_v1": 5.8,
+    "u_v2": 5.88,
+    "debt_v1": 87,
+    "debt_v2": 87.3,
+    "Bh": -0.08,
+    "Bb": 1.35,
+    "Bg": -3.72,
+    "label_v2": "Government"
+   },
+   {
+    "k": 2,
+    "ca_v1": -4.66,
+    "ca_v2": -2.59,
+    "u_v1": 5.83,
+    "u_v2": 6.16,
+    "debt_v1": 86.7,
+    "debt_v2": 87.9,
+    "Bh": -0.47,
+    "Bb": 0.86,
+    "Bg": -2.98,
+    "label_v2": "Government"
+   },
+   {
+    "k": 3,
+    "ca_v1": -5.32,
+    "ca_v2": -2.79,
+    "u_v1": 5.84,
+    "u_v2": 6.37,
+    "debt_v1": 86.5,
+    "debt_v2": 88.5,
+    "Bh": -0.87,
+    "Bb": 0.45,
+    "Bg": -2.37,
+    "label_v2": "Government"
+   },
+   {
+    "k": 4,
+    "ca_v1": -5.88,
+    "ca_v2": -3.08,
+    "u_v1": 5.82,
+    "u_v2": 6.52,
+    "debt_v1": 86.4,
+    "debt_v2": 89.2,
+    "Bh": -1.12,
+    "Bb": 0.13,
+    "Bg": -2.08,
+    "label_v2": "Government"
+   },
+   {
+    "k": 5,
+    "ca_v1": -6.35,
+    "ca_v2": -3.33,
+    "u_v1": 5.79,
+    "u_v2": 6.68,
+    "debt_v1": 86.3,
+    "debt_v2": 90,
+    "Bh": -1.35,
+    "Bb": -0.19,
+    "Bg": -1.79,
+    "label_v2": "Government"
+   },
+   {
+    "k": 6,
+    "ca_v1": -6.73,
+    "ca_v2": -3.71,
+    "u_v1": 5.76,
+    "u_v2": 6.73,
+    "debt_v1": 86.3,
+    "debt_v2": 90.6,
+    "Bh": -1.38,
+    "Bb": -0.37,
+    "Bg": -1.96,
+    "label_v2": "Government"
+   }
+  ]
+ }
 }

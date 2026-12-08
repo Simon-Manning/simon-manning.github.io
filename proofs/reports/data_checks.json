@@ -3,8 +3,8 @@
  "bop_source": "https://www.stats.govt.nz/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter.csv",
  "build": {
   "ok": true,
-  "seconds": 0.2,
-  "tail": "Build completed successfully (16 jobs).\n"
+  "seconds": 4.0,
+  "tail": "\u2714 [2/18] Built Proofs.Identities (552ms)\n\u2714 [4/18] Built Proofs.ModelV2 (598ms)\n\u2714 [6/18] Built Proofs.Checks (344ms)\n\u2714 [8/18] Built Proofs.Generated.World (808ms)\n\u2714 [10/18] Built Proofs.Generated.NzBop (1.1s)\n\u2714 [12/18] Built Proofs.Generated.Mirror (2.5s)\n\u2714 [14/18] Built Proofs.Generated (235ms)\n\u2714 [16/18] Built Proofs (173ms)\nBuild completed successfully (18 jobs).\n"
  },
  "checks": [
   {
@@ -166,6 +166,14 @@
    "name": "bop_vs_national_accounts",
    "passed": 10,
    "total": 10
+  },
+  {
+   "doc": "Sector balances (incl. rest of world) sum to Stats NZ published statistical discrepancy B98 (within NZ$2m rounding) in all 41 quarters",
+   "failed": [],
+   "kind": "check",
+   "name": "sector_sum_is_published_discrepancy",
+   "passed": 41,
+   "total": 41
   },
   {
    "doc": "Sector net lending (six domestic sectors + rest of world) summed: should be 0 by the identity",
@@ -360,6 +368,14 @@
    "passed": 78,
    "rows_with_comtrade": 78,
    "total": 78
+  },
+  {
+   "doc": "nz/model.js v2accounts() is unchanged since it was transcribed into Proofs/ModelV2.lean",
+   "failed": [],
+   "kind": "check",
+   "name": "model_v2_transcription",
+   "passed": 1,
+   "total": 1
   }
  ],
  "generated": "2026-12-09"

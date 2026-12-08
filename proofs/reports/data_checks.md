@@ -21,6 +21,7 @@ BoP source: https://www.stats.govt.nz/assets/Uploads/Balance-of-payments/Balance
     - exception: (2, 135, 13895, 100)
 - **bop_na_actual_max_diff** [info]: largest year-ended difference between BoP (ca+ka) and national-accounts rest-of-world lending, NZ$m. Rows: 10, pass: 10
 - **bop_vs_national_accounts** [check]: Balance of payments (ca+ka) vs national accounts rest-of-world net lending (sector B9 and consolidated), year ended June 2017 to 2026: all within NZ$2m, as the page says. Not an independent test: the national accounts take their rest-of-world figures from the BoP. Rows: 10, pass: 10
+- **sector_sum_is_published_discrepancy** [check]: Sector balances (incl. rest of world) sum to Stats NZ published statistical discrepancy B98 (within NZ$2m rounding) in all 41 quarters. Rows: 41, pass: 41
 - **sector_sums** [finding]: Sector net lending (six domestic sectors + rest of world) summed: should be 0 by the identity. Rows: 10, pass: 0, differences: 10
     - exception: {'year': 2017, 'sum_nzd_m': 171, 'pct_gdp': 0.06}
     - exception: {'year': 2018, 'sum_nzd_m': 203, 'pct_gdp': 0.07}
@@ -38,3 +39,4 @@ BoP source: https://www.stats.govt.nz/assets/Uploads/Balance-of-payments/Balance
 - **weo_world_sum** [check]: IMF WEO DataMapper: sum of 194 country current accounts 2025 = US$619.8bn (world aggregate 619.803bn); the ESR says 640. Different IMF publications/vintages, not reconciled here. Rows: 1, pass: 1
 - **world_tiles** [check]: Every country tile on the world map (US$bn and % of GDP, 1 decimal) matches the IMF WEO DataMapper 2025 value it was built from (US$m and %GDP x1000). Rows: 47, pass: 47
 - **nz_mirror** [check]: NZ-partner goods-trade mirror rows on the page (NZ and partner values in US$bn to 2 decimals; raw gap and like-for-like gap in % to 1 decimal) recomputed from the Comtrade values (US$). Rows: 78, pass: 78
+- **model_v2_transcription** [check]: nz/model.js v2accounts() is unchanged since it was transcribed into Proofs/ModelV2.lean. Rows: 1, pass: 1
