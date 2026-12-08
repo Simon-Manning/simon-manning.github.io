@@ -1,0 +1,9 @@
+{
+  "source": "IMF, 2026 External Sector Report (July 2026), Chapter 1, Table 1.1 'Selected Economies: Current Account Balance, 2023-26', memorandum items",
+  "url": "https://www.imf.org/-/media/files/publications/esr/2026/english/ch1.pdf",
+  "transcribed": "2026-12-09, by hand from a text extract of the table (curl to the PDF returns HTTP 403, so this file is not downloaded automatically)",
+  "unit": "US$ billion",
+  "2025": {"overall_surpluses": 2512, "overall_deficits": -1872, "statistical_discrepancy": 640, "discrepancy_pct_world_gdp": 0.5},
+  "2024": {"overall_surpluses": 2285, "overall_deficits": -1787, "statistical_discrepancy": 498},
+  "2023": {"overall_surpluses": 1756, "overall_deficits": -1502, "statistical_discrepancy": 254}
+}

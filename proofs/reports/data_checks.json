@@ -1,0 +1,366 @@
+{
+ "bop_last_quarter": "2026.06",
+ "bop_source": "https://www.stats.govt.nz/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter.csv",
+ "build": {
+  "ok": true,
+  "seconds": 0.2,
+  "tail": "Build completed successfully (16 jobs).\n"
+ },
+ "checks": [
+  {
+   "doc": "ca+ka+fa+eo = 0 in all 105 published quarters (2000Q2 to 2026.06); max rounding residual NZ$1m; exactly zero in 75",
+   "failed": [],
+   "fields": [],
+   "name": "nz_quarters_identity",
+   "passed": 105,
+   "total": 105
+  },
+  {
+   "doc": "NZ waterfall on the page (year ended June, NZ$m: deficit = -(ca+ka), financing = fa, residual = eo, % of GDP = eo/GDP shown to 0.01) equals the Stats NZ CSV sums of four quarters, for every year 2013 to 2026",
+   "failed": [],
+   "fields": [
+    "y",
+    "k",
+    "kg",
+    "d",
+    "fn",
+    "e",
+    "pct"
+   ],
+   "kind": "check",
+   "name": "page_waterfall",
+   "passed": 14,
+   "total": 14
+  },
+  {
+   "doc": "The three bars on the page add up (deficit - financing - residual = 0) within rounding of NZ$2m; differences come from adding rounded quarterly figures",
+   "failed": [],
+   "fields": [
+    "y",
+    "diff"
+   ],
+   "kind": "check",
+   "name": "page_bars_add_up",
+   "passed": 14,
+   "total": 14
+  },
+  {
+   "doc": "9 of 14 years have a bar difference of NZ$1m or 2m (exactly 0 in the rest)",
+   "failed": [
+    [
+     2014,
+     -1
+    ],
+    [
+     2017,
+     1
+    ],
+    [
+     2019,
+     1
+    ],
+    [
+     2020,
+     2
+    ],
+    [
+     2021,
+     -1
+    ],
+    [
+     2023,
+     -2
+    ],
+    [
+     2024,
+     -1
+    ],
+    [
+     2025,
+     -1
+    ],
+    [
+     2026,
+     1
+    ]
+   ],
+   "fields": [
+    "y",
+    "diff"
+   ],
+   "kind": "finding",
+   "name": "page_bars_nonzero_years",
+   "passed": 5,
+   "total": 14
+  },
+  {
+   "doc": "Numbers quoted in the page text for the year to June 2026 (items: 1 current-account deficit NZ$bn, 2 as % of GDP, 3 current+capital deficit, 4 recorded financing, 5 residual, 6 residual % of GDP) round correctly from the CSV",
+   "failed": [],
+   "fields": [
+    "item",
+    "shown",
+    "x",
+    "scale"
+   ],
+   "kind": "check",
+   "name": "page_text_2026",
+   "passed": 6,
+   "total": 6
+  },
+  {
+   "doc": "Page says the residual averaged 1.4% of GDP over the three years to June 2026: mean of the three yearly percentages (in hundredths, from the page) rounds to 1.4",
+   "failed": [],
+   "fields": [
+    "shown",
+    "x",
+    "scale"
+   ],
+   "kind": "check",
+   "name": "page_three_year_average",
+   "passed": 1,
+   "total": 1
+  },
+  {
+   "doc": "Caption \"calendar 2025: NZ$13.5bn\": item 1 = current account only, item 2 = current + capital account (the measure the caption says it is using)",
+   "failed": [
+    [
+     2,
+     135,
+     13895,
+     100
+    ]
+   ],
+   "fields": [
+    "item",
+    "shown",
+    "x",
+    "scale"
+   ],
+   "kind": "finding",
+   "name": "page_caption_cal2025",
+   "passed": 1,
+   "total": 2
+  },
+  {
+   "doc": "largest year-ended difference between BoP (ca+ka) and national-accounts rest-of-world lending, NZ$m",
+   "failed": [],
+   "kind": "info",
+   "max_diff_cons": 2,
+   "max_diff_row": 2,
+   "name": "bop_na_actual_max_diff",
+   "passed": 10,
+   "total": 10
+  },
+  {
+   "doc": "Balance of payments (ca+ka) vs national accounts rest-of-world net lending (sector B9 and consolidated), year ended June 2017 to 2026: all within NZ$2m, as the page says. Not an independent test: the national accounts take their rest-of-world figures from the BoP",
+   "failed": [],
+   "fields": [
+    "y",
+    "k",
+    "ks",
+    "caka",
+    "rw",
+    "cs"
+   ],
+   "kind": "check",
+   "name": "bop_vs_national_accounts",
+   "passed": 10,
+   "total": 10
+  },
+  {
+   "doc": "Sector net lending (six domestic sectors + rest of world) summed: should be 0 by the identity",
+   "failed": [
+    {
+     "pct_gdp": 0.06,
+     "sum_nzd_m": 171,
+     "year": 2017
+    },
+    {
+     "pct_gdp": 0.07,
+     "sum_nzd_m": 203,
+     "year": 2018
+    },
+    {
+     "pct_gdp": 0.07,
+     "sum_nzd_m": 216,
+     "year": 2019
+    },
+    {
+     "pct_gdp": 0.06,
+     "sum_nzd_m": 200,
+     "year": 2020
+    },
+    {
+     "pct_gdp": 0.0,
+     "sum_nzd_m": 9,
+     "year": 2021
+    },
+    {
+     "pct_gdp": 0.05,
+     "sum_nzd_m": 168,
+     "year": 2022
+    },
+    {
+     "pct_gdp": -0.05,
+     "sum_nzd_m": -213,
+     "year": 2023
+    },
+    {
+     "pct_gdp": -0.02,
+     "sum_nzd_m": -76,
+     "year": 2024
+    },
+    {
+     "pct_gdp": 0.08,
+     "sum_nzd_m": 333,
+     "year": 2025
+    },
+    {
+     "pct_gdp": 0.28,
+     "sum_nzd_m": 1274,
+     "year": 2026
+    }
+   ],
+   "kind": "finding",
+   "name": "sector_sums",
+   "passed": 0,
+   "quarterly_max_abs_nzd_m": 3482,
+   "quarters": 41,
+   "quarters_exactly_zero": 0,
+   "total": 10
+  },
+  {
+   "doc": "NZ Economy Explorer current-account chart data (nz/data/current_account.json, % of GDP, 46 quarters) equals the Stats NZ CSV series BOPQ.S06AR00CABTOGDP in the 46 quarters found there",
+   "failed": [],
+   "fields": [
+    "q",
+    "shown",
+    "csv"
+   ],
+   "kind": "check",
+   "name": "explorer_ca_series",
+   "passed": 46,
+   "quarters_in_explorer_not_in_csv": 0,
+   "total": 46
+  },
+  {
+   "doc": "World map headline (US$bn, 2025): surpluses, deficits and the gap on the page match IMF ESR Table 1.1; and surpluses minus deficits equals the stated discrepancy (item 4)",
+   "failed": [],
+   "fields": [
+    "item",
+    "page",
+    "esr"
+   ],
+   "kind": "check",
+   "name": "world_headline",
+   "passed": 4,
+   "total": 4
+  },
+  {
+   "doc": "640 / world GDP 118485bn = 0.54% rounds to the 0.5% in the ESR",
+   "failed": [],
+   "name": "world_discrepancy_share",
+   "passed": 1,
+   "total": 1
+  },
+  {
+   "doc": "IMF WEO DataMapper: sum of 194 country current accounts 2025 = US$619.8bn (world aggregate 619.803bn); the ESR says 640. Different IMF publications/vintages, not reconciled here",
+   "failed": [],
+   "name": "weo_world_sum",
+   "passed": 1,
+   "total": 1,
+   "weo_deficits_bn": -1923.133,
+   "weo_sum_bn": 619.802,
+   "weo_surpluses_bn": 2542.935
+  },
+  {
+   "doc": "Every country tile on the world map (US$bn and % of GDP, 1 decimal) matches the IMF WEO DataMapper 2025 value it was built from (US$m and %GDP x1000)",
+   "failed": [],
+   "fields": [
+    "i",
+    "bn10",
+    "bnM",
+    "p10",
+    "p1000"
+   ],
+   "kind": "check",
+   "name": "world_tiles",
+   "passed": 47,
+   "tile_names": {
+    "0": "ARE",
+    "1": "AUS",
+    "10": "CZE",
+    "11": "DEU",
+    "12": "DNK",
+    "13": "DZA",
+    "14": "ESP",
+    "15": "EST",
+    "16": "FIN",
+    "17": "FRA",
+    "18": "GBR",
+    "19": "GRC",
+    "2": "AUT",
+    "20": "HRV",
+    "21": "HUN",
+    "22": "IND",
+    "23": "IRL",
+    "24": "ITA",
+    "25": "JPN",
+    "26": "KOR",
+    "27": "LTU",
+    "28": "LUX",
+    "29": "LVA",
+    "3": "BEL",
+    "30": "MLT",
+    "31": "NLD",
+    "32": "NOR",
+    "33": "NZL",
+    "34": "POL",
+    "35": "PRT",
+    "36": "ROU",
+    "37": "RUS",
+    "38": "SAU",
+    "39": "SGP",
+    "4": "BGR",
+    "40": "SVK",
+    "41": "SVN",
+    "42": "SWE",
+    "43": "TUR",
+    "44": "TWN",
+    "45": "UKR",
+    "46": "USA",
+    "5": "BRA",
+    "6": "CAN",
+    "7": "CHE",
+    "8": "CHN",
+    "9": "CYP"
+   },
+   "tiles_without_imf_match": [],
+   "total": 47
+  },
+  {
+   "doc": "NZ-partner goods-trade mirror rows on the page (NZ and partner values in US$bn to 2 decimals; raw gap and like-for-like gap in % to 1 decimal) recomputed from the Comtrade values (US$)",
+   "failed": [],
+   "fields": [
+    "y",
+    "exp",
+    "nzS",
+    "nzV",
+    "pS",
+    "pV",
+    "rawS",
+    "hasF",
+    "flfS",
+    "fnum",
+    "fden"
+   ],
+   "kind": "check",
+   "name": "nz_mirror",
+   "page_rows": 78,
+   "passed": 78,
+   "rows_with_comtrade": 78,
+   "total": 78
+  }
+ ],
+ "generated": "2026-12-09"
+}
