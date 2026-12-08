@@ -157,7 +157,19 @@ function model(){return MV===1?modelV1():modelV2()}
 // ---------- Charts ----------
 const shade={id:'shade',beforeDraw(ch){const s=ch.options.plugins.shade;if(!s)return;const{ctx,chartArea:a,scales:{x}}=ch;const x0=Math.max(a.left,x.getPixelForValue(s.from));ctx.save();ctx.fillStyle='rgba(123,63,196,.07)';ctx.fillRect(x0,a.top,a.right-x0,a.bottom-a.top);ctx.restore()}};
 Chart.register(shade);
-function ds(label,data,color,proj,extra={}){return Object.assign({label,data,borderColor:color,backgroundColor:color,borderWidth:proj?1.8:2,pointRadius:proj?(c=>c.raw&&c.raw.a?2:0):0,borderDash:proj?[6,4]:[],tension:0,spanGaps:true},extra)}
+function ds(label,data,color,proj,extra={}){return Object.assign({label,data,legendDot:!!proj,borderColor:color,backgroundColor:color,borderWidth:proj?1.8:2,pointRadius:proj?(c=>c.raw&&c.raw.a?2:0):0,borderDash:proj?[6,4]:[],tension:0,spanGaps:true},extra)}
+// Review comment (9 Dec 2026): scenario entries in each chart legend show a dot in the series colour, matching the dotted scenario lines.
+// Chart.js 4.4 can only switch a whole legend to point markers, so this plugin redraws just the scenario entries (datasets tagged legendDot by ds()).
+const legendDots={id:'legendDots',afterDraw(ch){const L=ch.legend;if(!L||!L.legendItems||!L.options.display)return;const ctx=ch.ctx,o=L.options.labels;
+ const fs=Chart.helpers.toFont(o.font).size,bw=o.boxWidth,bh=o.boxHeight??fs,ih=Math.max(fs,bh);
+ L.legendItems.forEach((it,i)=>{const d=ch.data.datasets[it.datasetIndex];if(!d||!d.legendDot)return;const hb=L.legendHitBoxes[i];if(!hb)return;
+  const x=hb.left,y=hb.top+Math.max((ih-bh)/2,0),cx=x+bw/2,cy=y+bh/2,r=Math.min(bw,bh)/2*0.8;
+  ctx.save();ctx.setLineDash([]);
+  // erase the filled box (including its 0.5px outline) so the card background shows through
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.fillRect(x-1.5,y-1.5,bw+3,bh+3);
+  ctx.globalCompositeOperation='source-over';
+  ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle=it.fillStyle||d.backgroundColor;ctx.fill();ctx.restore()})}};
+Chart.register(legendDots);
 const CH={};
 function mk(id,yLab,y2){const c=new Chart(document.getElementById(id),{type:'line',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false,axis:'x'},
  plugins:{legend:{labels:{boxWidth:12,font:{size:10}}},shade:{from:2100},tooltip:{callbacks:{label:i=>i.dataset.label+': '+fmt(i.parsed.y,Math.abs(i.parsed.y)>=100?0:2)}}},
