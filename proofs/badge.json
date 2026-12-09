@@ -1,5 +1,5 @@
 {
- "build_seconds": 4.0,
+ "build_seconds": 1.8,
  "date": "2026-12-09",
  "lean": "leanprover/lean4:v4.36.0",
  "ok": true,

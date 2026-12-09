@@ -191,7 +191,7 @@ def page_three_year_average_ok : (Int × Int × Int) → Bool := fun (shown, x, 
 theorem page_three_year_average_pass_count : (page_three_year_average_rows.filter page_three_year_average_ok).length = 1 := by decide +kernel
 theorem page_three_year_average_all : page_three_year_average_rows.all page_three_year_average_ok = true := by decide +kernel
 
-/-- Caption "calendar 2025: NZ$13.5bn": item 1 = current account only, item 2 = current + capital account (the measure the caption says it is using) -/
+/-- Caption "calendar 2025, current account: NZ$13.5bn": item 1 = current account only, item 2 = current + capital account. The caption now labels the figure as the current account (fixed 9 Dec 2026), so item 1 is the matching comparison -/
 def page_caption_cal2025_rows : List (Int × Int × Int × Int) := [
   (1, 135, 13482, 100),
   (2, 135, 13895, 100)

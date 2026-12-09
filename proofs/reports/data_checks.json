@@ -3,8 +3,8 @@
  "bop_source": "https://www.stats.govt.nz/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter.csv",
  "build": {
   "ok": true,
-  "seconds": 4.0,
-  "tail": "\u2714 [2/18] Built Proofs.Identities (552ms)\n\u2714 [4/18] Built Proofs.ModelV2 (598ms)\n\u2714 [6/18] Built Proofs.Checks (344ms)\n\u2714 [8/18] Built Proofs.Generated.World (808ms)\n\u2714 [10/18] Built Proofs.Generated.NzBop (1.1s)\n\u2714 [12/18] Built Proofs.Generated.Mirror (2.5s)\n\u2714 [14/18] Built Proofs.Generated (235ms)\n\u2714 [16/18] Built Proofs (173ms)\nBuild completed successfully (18 jobs).\n"
+  "seconds": 1.8,
+  "tail": "\u2714 [12/18] Built Proofs.Generated.NzBop (1.3s)\n\u2714 [14/18] Built Proofs.Generated (196ms)\n\u2714 [16/18] Built Proofs (174ms)\nBuild completed successfully (18 jobs).\n"
  },
  "checks": [
   {
@@ -121,7 +121,7 @@
    "total": 1
   },
   {
-   "doc": "Caption \"calendar 2025: NZ$13.5bn\": item 1 = current account only, item 2 = current + capital account (the measure the caption says it is using)",
+   "doc": "Caption \"calendar 2025, current account: NZ$13.5bn\": item 1 = current account only, item 2 = current + capital account. The caption now labels the figure as the current account (fixed 9 Dec 2026), so item 1 is the matching comparison",
    "failed": [
     [
      2,
@@ -136,7 +136,7 @@
     "x",
     "scale"
    ],
-   "kind": "finding",
+   "kind": "check",
    "name": "page_caption_cal2025",
    "passed": 1,
    "total": 2

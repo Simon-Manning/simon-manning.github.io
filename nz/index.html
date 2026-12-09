@@ -99,7 +99,7 @@ details.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:
 <p style="margin:0">This version rebuilds the NZ Economy Explorer’s scenario model (v2) so that the current account is the sum of the sector balances:</p>
 <p class="eq"><b>CA = (household S − I) + (business S − I) + (government S − I)</b></p>
 <p>Starting levels come from the Stats NZ sector accounts (June 2026 quarter). The government path follows Treasury’s PREFU 2026 OBEGALx. The terms of trade and the NZD now act only through income and saving. v1’s mean-reversion and direct terms-of-trade terms, which produced about half of its current-account movement with no matching sector, are removed. The “Neither path” label, which was wrong in 1,389 of 3,125 settings, is replaced by “Largest borrower”, and the scenario table now shows each sector’s balance. <a href="?model=v1">Show the previous model (v1)</a>.</p>
-<h3><span class="leanpill">Lean logic proofs ✓</span> Proven (Lean, <a href="https://github.com/Simon-Manning/simon-manning.github.io/blob/explorer-model-v2/proofs/Proofs/ModelV2.lean">proofs/Proofs/ModelV2.lean</a>, every input)</h3>
+<h3><span class="leanpill">Lean logic proofs ✓</span> Proven (Lean, <a href="https://github.com/Simon-Manning/simon-manning.github.io/blob/main/proofs/Proofs/ModelV2.lean">proofs/Proofs/ModelV2.lean</a>, every input)</h3>
 <p style="margin:0 0 4px">Lean is a proof assistant: a program that checks every step of a mathematical proof, so a proven statement holds for all inputs, not just the ones tested.</p>
 <ul style="margin:4px 0 0;padding-left:20px">
 <li>Sectors plus the rest of the world sum to zero.</li>
@@ -107,7 +107,7 @@ details.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:
 <li>CA equals the trade-and-income route exactly, so there is no leak.</li>
 <li>The labelled borrower always has a negative balance when the CA is in deficit.</li>
 </ul>
-<p>The grid check runs the page’s JavaScript over 15,625 settings and agrees to 1e-14. <a href="https://github.com/Simon-Manning/simon-manning.github.io/blob/explorer-model-v2/proofs/scripts/regenerate.py">regenerate.py</a> fails if <code>v2accounts()</code> in <code>nz/model.js</code> drifts from the Lean transcription.</p>
+<p>The grid check runs the page’s JavaScript over 15,625 settings and agrees to 1e-14. <a href="https://github.com/Simon-Manning/simon-manning.github.io/blob/main/proofs/scripts/regenerate.py">regenerate.py</a> fails if <code>v2accounts()</code> in <code>nz/model.js</code> drifts from the Lean transcription.</p>
 <p style="margin-bottom:0"><b>Also found:</b> the gap in Stats NZ’s sector balances is exactly its published statistical discrepancy (B98), quarter by quarter. The other Lean checks on this page, including the balance-of-payments identity and the chart data, are listed under the “Proof-checked with Lean” badge <a href="#lean-proof">at the bottom of the page</a>.</p>
 </div>
 <div class="card note" id="notes-v1" hidden>

@@ -17,7 +17,7 @@ BoP source: https://www.stats.govt.nz/assets/Uploads/Balance-of-payments/Balance
     - exception: (2026, 1)
 - **page_text_2026** [check]: Numbers quoted in the page text for the year to June 2026 (items: 1 current-account deficit NZ$bn, 2 as % of GDP, 3 current+capital deficit, 4 recorded financing, 5 residual, 6 residual % of GDP) round correctly from the CSV. Rows: 6, pass: 6
 - **page_three_year_average** [check]: Page says the residual averaged 1.4% of GDP over the three years to June 2026: mean of the three yearly percentages (in hundredths, from the page) rounds to 1.4. Rows: 1, pass: 1
-- **page_caption_cal2025** [finding]: Caption "calendar 2025: NZ$13.5bn": item 1 = current account only, item 2 = current + capital account (the measure the caption says it is using). Rows: 2, pass: 1, differences: 1
+- **page_caption_cal2025** [check]: Caption "calendar 2025, current account: NZ$13.5bn": item 1 = current account only, item 2 = current + capital account. The caption now labels the figure as the current account (fixed 9 Dec 2026), so item 1 is the matching comparison. Rows: 2, pass: 1, exceptions: 1
     - exception: (2, 135, 13895, 100)
 - **bop_na_actual_max_diff** [info]: largest year-ended difference between BoP (ca+ka) and national-accounts rest-of-world lending, NZ$m. Rows: 10, pass: 10
 - **bop_vs_national_accounts** [check]: Balance of payments (ca+ka) vs national accounts rest-of-world net lending (sector B9 and consolidated), year ended June 2017 to 2026: all within NZ$2m, as the page says. Not an independent test: the national accounts take their rest-of-world figures from the BoP. Rows: 10, pass: 10

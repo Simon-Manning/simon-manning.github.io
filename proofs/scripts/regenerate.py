@@ -161,7 +161,7 @@ def parse_page(app):
     out['text_fin'] = round(float(re.search(r'shows NZ\$([\d.]+)bn of net borrowing', s).group(1))*10)
     m = re.search(r'That leaves NZ\$([\d.]+)bn, ([\d.]+)% of GDP, recorded as net errors', s)
     out['text_eo'] = (round(float(m.group(1))*10), round(float(m.group(2))*10))
-    m = re.search(r'calendar 2025: NZ\$([\d.]+)bn \S+ US\$([\d.]+)bn', s)
+    m = re.search(r'calendar 2025(?:, current account)?: NZ\$([\d.]+)bn \S+ US\$([\d.]+)bn', s)
     out['cal2025'] = (round(float(m.group(1))*10), round(float(m.group(2))*10))
     m = re.search(r'agree to within NZ\$(\d+)m every year', s)
     out['agree_within'] = int(m.group(1))
@@ -249,8 +249,10 @@ def main():
         cal_ca = int(sum(bop['ca'][p] for p in ps)); cal_cak = cal_ca + int(sum(bop['ka'][p] for p in ps))
         shown_cal = page['cal2025'][0]
         rowsCal = [(1, shown_cal, -cal_ca, 100), (2, shown_cal, -cal_cak, 100)]
-        emit_check(f, 'page_caption_cal2025', f'Caption "calendar 2025: NZ$13.5bn": item 1 = current account only, item 2 = current + capital account (the measure the caption says it is using)',
-                   ['item', 'shown', 'x', 'scale'], rowsCal, 'roundsTo x scale shown', lambda i, sh, x, sc: rounds_to(x, sc, sh), kind='finding')
+        labelled_ca = 'calendar 2025, current account: NZ$' in open(app, encoding='utf-8').read()
+        emit_check(f, 'page_caption_cal2025', f'Caption "calendar 2025, current account: NZ$13.5bn": item 1 = current account only, item 2 = current + capital account. '
+                   + ('The caption now labels the figure as the current account (fixed 9 Dec 2026), so item 1 is the matching comparison' if labelled_ca else 'The caption says it is using current + capital, which is item 2'),
+                   ['item', 'shown', 'x', 'scale'], rowsCal, 'roundsTo x scale shown', lambda i, sh, x, sc: rounds_to(x, sc, sh), kind='check' if labelled_ca else 'finding')
         # D: BoP vs national accounts rest-of-world (same quarter alignment) and E sector sums
         isa = na['isa']; cons = na['cons']
         ip = sorted(isa['6']); isa0 = ip[0]; assert isa0 == '2016.06'

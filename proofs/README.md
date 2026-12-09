@@ -5,7 +5,7 @@ A small learning project, built 9 Dec 2026 with Lean 4 (v4.36.0). It does two jo
 1. **Proves three accounting identities once, for every possible set of numbers.**
 2. **Checks the pages' real numbers** against their source files, with Lean's kernel doing the arithmetic. If a number on a page stops matching its source, `lake build` fails.
 
-It does **not** prove the data is right. On the `explorer-model-v2` branch it also proves that the explorer's rebuilt scenario model (v2) is consistent with the national-accounts identities for every slider setting (see "Explorer model v2"). It does not prove the model's behavioural assumptions are right.
+It does **not** prove the data is right. It also proves that the explorer's rebuilt scenario model (v2) is consistent with the national-accounts identities for every slider setting (see "Explorer model v2"). It does not prove the model's behavioural assumptions are right.
 
 ## Re-run it
 
@@ -48,14 +48,14 @@ Net errors and omissions is the balancing item: it is *defined* to make the iden
 | 78 NZ trade-mirror rows (values and gaps) recomputed from UN Comtrade US$ values | all match |
 
 ### Inconsistencies and findings
-1. **NZ sector balances do not sum to zero.** Stats NZ's institutional-sector net lending (six domestic sectors plus the rest of the world, experimental series) should sum to exactly zero by the identity. It does not: +NZ$1,274m (0.28% of GDP) for the year to June 2026; between −NZ$213m and +NZ$333m (up to 0.08% of GDP) for 2017–2025; and up to NZ$3.5bn in a single quarter. **Explained (added on `explorer-model-v2`):** the gap is Stats NZ's own published statistical discrepancy (consolidated accounts table 1.1, transaction B98): the sector totals match it within NZ$2m rounding in all 41 quarters (`sector_sum_is_published_discrepancy`). So it is a stated item, not an error. Proved in Lean as `sector_sums_nonzero`, with exact figures.
+1. **NZ sector balances do not sum to zero.** Stats NZ's institutional-sector net lending (six domestic sectors plus the rest of the world, experimental series) should sum to exactly zero by the identity. It does not: +NZ$1,274m (0.28% of GDP) for the year to June 2026; between −NZ$213m and +NZ$333m (up to 0.08% of GDP) for 2017–2025; and up to NZ$3.5bn in a single quarter. **Explained:** the gap is Stats NZ's own published statistical discrepancy (consolidated accounts table 1.1, transaction B98): the sector totals match it within NZ$2m rounding in all 41 quarters (`sector_sum_is_published_discrepancy`). So it is a stated item, not an error. Proved in Lean as `sector_sums_nonzero`, with exact figures.
 2. **Page caption mismatch (small).** The caption under the NZ waterfall says "the deficit here is the current + capital account" and then gives "calendar 2025: NZ$13.5bn". NZ$13.5bn is the current account alone (13,482m). Current + capital for calendar 2025 is NZ$13,895m, i.e. 13.9bn. The US$7.8bn it is compared with is the IMF current-account figure, so the NZ$13.5bn is the right comparison, but the sentence's definition is wrong. Wording fix suggested; I did not change the page text.
 3. **Rounding in the waterfall (cosmetic).** In 9 of 14 years the three bars differ by NZ$1m or 2m (deficit − financing − residual ≠ 0) because Stats NZ rounds each quarter and the page adds rounded quarters. Invisible at NZ$0.1bn labels.
 4. **IMF sources differ.** The page's US$640bn is from the IMF External Sector Report (July 2026). The IMF WEO DataMapper country entries for 2025 sum to US$619.8bn (surpluses 2,542.9, deficits −1,923.1, 194 countries). Different publication, vintage and coverage; I have not reconciled them.
 
 Nothing else failed. Mirror gaps, map tiles and waterfall numbers all match their sources exactly (to the displayed rounding).
 
-## Explorer model v2 (branch `explorer-model-v2`)
+## Explorer model v2
 
 ### What changed
 The scenario model now builds the current account from the sectors instead of assuming it:
@@ -107,8 +107,7 @@ The accounting step of the model is transcribed from `v2accounts()` in `nz/model
 
 ### ROLLBACK
 - **On the page:** `/nz/?model=v1` runs the old model unchanged (`modelV1()`), with its old table and labels. A link at the bottom of the scenario table goes there.
-- **Before merge:** close the PR or delete the `explorer-model-v2` branch. `main` is untouched.
-- **After merge:** `git revert <merge commit>` restores the old page. For a partial rollback, set the default model to v1 by changing the end of the `MV` line at the top of `nz/model.js` from `?1:2` to `?1:1`.
+- **After merge:** `git revert -m 1 <merge commit>` on `main` restores the old page. For a partial rollback, set the default model to v1 by changing the end of the `MV` line at the top of `nz/model.js` from `?1:2` to `?1:1`.
 - New files only: `nz/sector_accounts.py`, `nz/data/sector_accounts.json`, `proofs/Proofs/ModelV2.lean`, `proofs/data/v2accounts_transcribed.js.txt`. No files were deleted.
 
 ## What isn't proven
@@ -134,6 +133,6 @@ The accounting step of the model is transcribed from `v2accounts()` in `nz/model
 - `Proofs/Identities.lean`: the theorems above. `Proofs/ModelV2.lean`: the explorer model v2 proofs. `Proofs/Checks.lean`: rounding helpers and the sector-accounts structure.
 - `Proofs/Generated/{NzBop,World,Mirror}.lean`: generated; do not edit by hand.
 - `scripts/regenerate.py`, `scripts/explorer_probe.js`; `data/`: input snapshots; `reports/`: latest results.
-- `badge.js` and `badge.json`: the "Proof-checked with Lean" badge on the two pages (JavaScript snippet loaded from `/proofs/badge.js`). Its GitHub links point to the `explorer-model-v2` branch; after merging, change `explorer-model-v2` to `main` in `badge.js`.
+- `badge.js` and `badge.json`: the "Proof-checked with Lean" badge on the two pages (JavaScript snippet loaded from `/proofs/badge.js`). Its GitHub links point to `main` (since the merge of PR #1, 9 Dec 2026).
 - `data/v2accounts_transcribed.js.txt`: a copy of `v2accounts()` from `nz/model.js` as it was when transcribed into `ModelV2.lean`. `regenerate.py` fails if the page's function changes, so the proof cannot silently drift from the page.
 - `nz/sector_accounts.py` (outside this folder) builds `nz/data/sector_accounts.json` from the Stats NZ sector accounts.
