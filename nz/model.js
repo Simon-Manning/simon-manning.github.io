@@ -247,7 +247,7 @@ function buildControls(){const T=D.terms_of_trade,TS=T.series,tL=last(TS['Goods 
  const qn=p=>['Mar','Jun','Sep','Dec'][Math.floor((+p.slice(5,7)-1)/3)]+' '+p.slice(0,4)+' qtr';
  const rd=(([y,m,d])=>+d+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]+' '+y)(T.release_date.split('-'));
  const totNote=`default = fuel-normalised: petroleum import prices at their fixed pre-shock baseline (average Jun 2025 to Mar 2026 quarters), reverting over 3 years, plus the 5-year ex-fuel ToT trend (${sg(g*100,1)}%/yr) → ${sg(tF,2)}%/yr, rounded to the 0.5 step and clamped to ±8.<br><b>Latest goods ToT: ${qn(tL[0])} ${fmt(tL[1])}, ${sg(tQ[1])}% q/q</b> (provisional, <a href="${T.release_url}">Stats NZ</a>, released ${rd})`;
- const dyn={mig:Math.round(last(D.migration.series['Net migration (12 months)'])[1]/2500)*2500,ocr:B.ocr,tot:totDef},dynNote={tot:totNote};
+ const dyn={mig:Math.round(last(D.migration.series['Net migration (12 months)'])[1]/2500)*2500,ocr:(D.ocr.latest_decision?D.ocr.latest_decision.ocr:B.ocr),tot:totDef},dynNote={tot:totNote,ocr:D.ocr.latest_decision?`default = latest OCR decision: ${fmt(D.ocr.latest_decision.ocr,2)}% (<a href="${D.ocr.latest_decision.url}">RBNZ MPS, 9 Dec 2026</a>). The month-end series ends ${last(D.ocr.series.OCR)[0]} at ${fmt(B.ocr,2)}%.`:null};
  const box=document.getElementById('drv');
  for(const d of DRV){const v=d[2]==null?dyn[d[0]]:d[2];DEF[d[0]]=V[d[0]]=v;slider(box,d[0],d[1],v,d[3],d[4],d[5],d[8]||dynNote[d[0]]||'default = latest published value',V)}
  const a=document.getElementById('asm');
