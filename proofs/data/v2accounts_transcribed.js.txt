@@ -1,0 +1,5 @@
+function v2accounts(b,p,x){const inc=(1-p.mImp)*(x.xc+x.xr+x.xT+x.xg)+(1-p.mInv)*x.xai+x.gT+x.gfx;
+ const r={inc,Sh:b.sh-x.xc-x.xT-x.xfx+p.hs*(1-p.tau)*inc,Ih:b.ih+x.xr,Sb:b.sb+(1-p.hs)*(1-p.tau)*inc,Ib:b.ib+x.xai,Sg:b.sg-x.xg+p.tau*inc,Ig:b.ig};
+ r.Bh=r.Sh-r.Ih;r.Bb=r.Sb-r.Ib;r.Bg=r.Sg-r.Ig;r.ca=r.Bh+r.Bb+r.Bg;
+ r.caTrade=((b.sh-b.ih)+(b.sb-b.ib)+(b.sg-b.ig))+x.gT+x.gfx-p.mImp*(x.xc+x.xr+x.xT+x.xg)-p.mInv*x.xai-x.xfx;
+ return r}

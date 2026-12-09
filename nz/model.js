@@ -1,6 +1,10 @@
 // NZ Economy Explorer: data loading, linked annual model, charts. No backend.
-const IDS=['migration','unemployment','wages','work_visas','current_account','trade_balance','terms_of_trade','fx','gdp_per_capita','capital_efficiency','mortgage','ocr','housing_credit','house_prices','meta'];
+const IDS=['migration','unemployment','wages','work_visas','current_account','trade_balance','terms_of_trade','fx','gdp_per_capita','capital_efficiency','mortgage','ocr','housing_credit','house_prices','sector_accounts','meta'];
+// Model version: v2 (sector saving/investment, identity-consistent) by default; ?model=v1 shows the previous model.
+const MV=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('model')==='v1')?1:2;
 const END=2031.0,D={};
+// Review (9 Dec 2026): "What this does" box and "Model notes and Lean proofs" section describe v2; in ?model=v1 show the short v1 note instead.
+if(MV===1)for(const [a,b] of [['wtd-v2','wtd-v1'],['notes-v2','notes-v1']]){const x=document.getElementById(a),y=document.getElementById(b);if(x&&y){x.hidden=true;y.hidden=false}}
 const t=p=>{const[y,m]=p.split('-').map(Number);return y+(m-0.5)/12};
 const last=a=>a[a.length-1];
 const fmt=(v,d=1)=>v==null||isNaN(v)?'–':(+v).toLocaleString('en-NZ',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -16,7 +20,8 @@ const DRV=[["mig","Net migration (people/yr)",null,-40000,140000,2500,"",0],
  ["ocr","OCR",null,0.25,7,0.25,"%",2],
  ["prod","Productivity trend, real GDP per head",0.8,-1,6,0.1,"%/yr",1,"default = 2016–25 average"],
  ["ai","Investment in automation & AI",2.4,0,8,0.1,"% GDP",1,'default 2.4% = computer software investment (GFCF), 2.40% of GDP, year ended Mar 2025 (<a href="https://www.stats.govt.nz/information-releases/national-accounts-income-and-expenditure-year-ended-march-2025/">Stats NZ national accounts, year ended March 2025</a>). No official AI-specific investment measure exists. Year ended Mar 2026 figures are due 20 Nov 2026.'],
- ["tot","Terms of trade change",null,-8,8,0.5,"%/yr",1,null]];
+ ["tot","Terms of trade change",null,-8,8,0.5,"%/yr",1,null],
+ ["fis","Fiscal tightening beyond Treasury's path (model v2)",0,-1,1,0.1,"pp GDP/yr",1,'default 0 = <a href="https://www.treasury.govt.nz/sites/default/files/2026-09/prefu26.pdf">Treasury PREFU 2026</a> OBEGALx path (−1.9% of GDP in 2025/26, −1.4%, −0.2%, +0.8%, +1.4%, +2.0% in 2030/31), applied year by year as changes in the government balance. Positive = tighter.']];
 // ---------- Elasticities ----------
 // [id,label,value,min,max,step,source/method,confidence]
 const AN13='<a href="https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/analytical-notes/2013/an2013-10.pdf">RBNZ Analytical Note AN2013/10, "Migration and the housing market"</a>';
@@ -38,9 +43,9 @@ const EL=[
 ["psi","Demand impulse (% of GDP) per 1pp population growth above 1.4%",0.8,0,2,0.1,"Published: "+AN13+": a 1%-of-population migration shock raises the output gap by about 0.8% at its peak.","medium"],
 ["lam","Share of excess mortgage borrowing (debt growth above nominal GDP) that is spent",0.5,0,1,0.05,"Assumption.","low"],
 ["mImp","Import share of extra spending",0.26,0.1,0.4,0.01,"Published: imports of goods and services were $119,321m on GDP of $451,543m = 26.4% of GDP, year ended Mar 2026 (<a href=\"https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/\">Stats NZ GDP, June 2026 quarter</a>). The share of extra spending that goes on imports is assumed equal to this average share; I have not checked it against a published input-output table.","medium"],
-["caR","Current-account mean reversion per year",0.2,0,0.6,0.05,"Assumption (reflects the NZD and other adjustment).","low"],
+["caR","Current-account mean reversion per year (v1 only)",0.2,0,0.6,0.05,"Assumption (reflects the NZD and other adjustment).","low"],
 ["caS","Long-run current account (% of GDP)",-4.0,-7,-1,0.1,"Estimated from 2015–26 data (average 2015–26 is about −4%).","medium"],
-["caT","Current account, pp of GDP per 1% terms-of-trade gain",0.2,0,0.5,0.01,"Assumption (goods exports are 18.1% of GDP, year ended Mar 2026, Stats NZ GDP June 2026 quarter; all exports 25.9%). The 2015–26 data give +0.21 jointly with credit (weak, R² 0.37).","low"],
+["caT","Current account, pp of GDP per 1% terms-of-trade gain (v1 only)",0.2,0,0.5,0.01,"Assumption (goods exports are 18.1% of GDP, year ended Mar 2026, Stats NZ GDP June 2026 quarter; all exports 25.9%). The 2015–26 data give +0.21 jointly with credit (weak, R² 0.37).","low"],
 ["okun","Okun: unemployment pp per 1% demand above potential",-0.25,-0.6,0,0.01,"Estimated from 2015–26 data: annual change in unemployment on real GDP growth, 2016–25 excl. 2020–21 (slope −0.25, R² 0.45).","medium"],
 ["fxR","NZD TWI %, per 1pp OCR change",2,0,5,0.25,"Assumption. The 2015–26 annual data show no stable TWI link to the OCR or ToT (R² ≤ 0.05).","low"],
 ["fxT","NZD TWI %, per 1% terms-of-trade change",0.5,0,1.5,0.05,"Assumption (as above).","low"],
@@ -49,7 +54,16 @@ const EL=[
 ["rho","CPI persistence (weight on last year's inflation)",0.75,0,0.95,0.05,"Assumption. The RBNZ's Monetary Policy Statement, September 2026 (finalised 2 September 2026), (Table 6.1) projects annual CPI of 2.4% in Sep 2027 and 2.0% in Sep 2028 and Sep 2029. The actual figure for Sep 2026 was 3.7%. At 0.75 the model gives about 3.2% (2027) and 2.8% (2028), slower than the RBNZ path, which rho ≈ 0.5 roughly reproduces (2.6%, 2.1%). The default leans towards slower disinflation than the RBNZ expects.","low"],
 ["phi","CPI pp per 1pp unemployment below 4.5%",0.3,0,1,0.05,"Assumption (Phillips curve). The 4.5% unemployment level is an assumption: the RBNZ publishes no single NAIRU or maximum-sustainable-employment figure (<a href=\"https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/oias/2026/mar-2026/oia2526_120-information-about-mse-and-nairu-estimates.pdf\">RBNZ OIA2526_120</a>); the Treasury's long-run unemployment assumption is 4.25% (<a href=\"https://budget.govt.nz/budget/pdfs/fsm/fsm-projections-sep26.pdf\">PREFU 2026 Fiscal Strategy Model</a>); ANZ estimates 4.7% (bank estimate, not official).","low"],
 ["om","Wage growth pp per 1pp unemployment above 4.5%",0.5,0,1.5,0.05,"Assumption (wage Phillips curve). The 4.5% unemployment level is an assumption: the RBNZ publishes no single NAIRU or maximum-sustainable-employment figure (<a href=\"https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/oias/2026/mar-2026/oia2526_120-information-about-mse-and-nairu-estimates.pdf\">RBNZ OIA2526_120</a>); the Treasury's long-run unemployment assumption is 4.25% (<a href=\"https://budget.govt.nz/budget/pdfs/fsm/fsm-projections-sep26.pdf\">PREFU 2026 Fiscal Strategy Model</a>); ANZ estimates 4.7% (bank estimate, not official). Note that 2015–26 real wages rose with population growth (+1.08 slope, R² 0.41), not against it.","low"],
-["hh","People per additional dwelling",2.7,1.5,6,0.1,"Published: <a href=\"https://www.stats.govt.nz/infographics/families-and-households-in-aotearoa-new-zealand/\">Stats NZ 2023 Census</a>: 2.7 people per household on average. "+AN13+" found one new house per about six migrants in the short run.","medium"]];
+["hh","People per additional dwelling",2.7,1.5,6,0.1,"Published: <a href=\"https://www.stats.govt.nz/infographics/families-and-households-in-aotearoa-new-zealand/\">Stats NZ 2023 Census</a>: 2.7 people per household on average. "+AN13+" found one new house per about six migrants in the short run.","medium"],
+// ---- model v2 (sector saving and investment) ----
+["rRes","Share of the migration demand impulse that is residential investment (v2)",0.5,0,1,0.05,"Assumption: the RBNZ AN2013/10 output effect (psi) covers both new dwellings and the spending of new arrivals; split evenly. Households (incl. non-profits) invested 4.8% of GDP in the year ended June 2026 (Stats NZ sector accounts).","low"],
+["xT","National income gain, % of GDP per 1% terms-of-trade rise (v2)",0.181,0.1,0.3,0.005,"Published: goods exports were 18.1% of GDP, year ended Mar 2026 (Stats NZ GDP, June 2026 quarter). A 1% rise in export prices relative to import prices raises national income by about that share. Replaces v1's direct caT term.","medium"],
+["muT","Share of a terms-of-trade income gain spent in the same year (v2)",0.5,0,1,0.05,"Assumption: half is spent (with the usual import share), half saved in the year it arrives.","low"],
+["ptx","Pass-through of an NZD move to exporters' NZ$ revenue (v2)",0.8,0,1,0.05,"Assumption: most NZ goods exports are commodities priced in foreign currency, so a 1% fall in the NZD lifts NZ$ export revenue by close to 1%; 0.8 allows for hedging and NZ$-priced services. Exports were 26.6% of GDP, year ended June 2026 (Stats NZ consolidated accounts).","low"],
+["shM","Imported share of household consumption (v2)",0.245,0.15,0.35,0.005,"Working figure of about 24–25% used across this project. I have not matched it to a published Stats NZ input-output table, so it is an assumption. Household consumption was 55.3% of GDP, year ended June 2026 (Stats NZ sector accounts).","low"],
+["eta","Share of an import-price rise avoided by switching to local goods within the year (v2)",0.5,0,1,0.05,"Assumption (expenditure switching). The rest raises households' import bill and lowers their saving.","low"],
+["tau","Government share of extra income, via taxes (v2)",0.3,0.15,0.45,0.01,"Based on published averages: core Crown tax revenue was 28.0% of GDP in 2024/25 (Treasury PREFU 2026, Table 2.1), plus local-government rates. Assumes extra income is taxed at the average rate.","medium"],
+["hs","Households' share of extra after-tax income (v2)",0.55,0.3,0.8,0.05,"Assumption based on published shares: compensation of employees was 42.8% of GDP, year ended June 2026 (Stats NZ consolidated accounts), plus self-employed income; the rest is business profit.","low"]];
 const V={},DEF={},E={},EDEF={};
 
 // ---------- Base state from data ----------
@@ -64,7 +78,7 @@ function base(){const G=D.gdp_per_capita.series,pop=G['Implied population (m)'],
 
 // ---------- The model ----------
 // One step per year, k = 1..6. All rates are in % (annual). Levels compound from each series' latest value.
-function model(){const K=6,o=[];let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,ocrPrev:B.ocr,cpi:B.cpi,ng:B.ng};
+function modelV1(){const K=6,o=[];let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,ocrPrev:B.ocr,cpi:B.cpi,ng:B.ng};
  const pbar=1.4,mbar=0.9,ustar=4.5;
  for(let k=1;k<=K;k++){
   const mr=V.mig/(s.pop*1e6)*100;                       // migration, % of population
@@ -90,10 +104,74 @@ function model(){const K=6,o=[];let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,oc
   o.push(r);s={pop:r.pop,debt,u,ca,ocrPrev:V.ocr,cpi,ng}}
  return o}
 
+// ---------- Model v2: sector saving and investment ----------
+// Every year, each sector's saving S and investment I (% of GDP) = latest published level + modelled deviations.
+// The current account is DEFINED as the sum of sector balances, CA = (S_h - I_h) + (S_b - I_b) + (S_g - I_g),
+// so private + government + foreign (= -CA) balances sum to zero by construction for every slider setting.
+// Spending deviations X move the spender's saving or investment; the domestic income they create, (1 - import share)·X,
+// plus income gains from abroad (terms of trade, NZD on exporters) is shared out: tau to government, the rest hs : (1 - hs)
+// to households and business. Proven in Lean (proofs/Proofs/ModelV2.lean) to equal the trade-and-income route:
+// CA = CA0 + income gains from abroad - import content of extra spending - extra import bill.
+function v2base(){const SA=D.sector_accounts,L=k=>last(SA.series[k])[1];
+ const b={sh:L('households saving (% GDP)'),ih:L('households investment (% GDP)'),sg:L('government saving (% GDP)'),ig:L('government investment (% GDP)'),ib:L('business investment (% GDP)')};
+ b.sb=B.ca-(b.sh-b.ih)-(b.sg-b.ig)+b.ib; // business saving = residual: absorbs Stats NZ's statistical discrepancy and the capital account
+ return b}
+function fiscalPath(k){const P=D.sector_accounts.fiscal.obegalx_pct_gdp,y0=+P[0][0],at=y=>{const f=P.find(p=>+p[0]==y);return f?f[1]:last(P)[1]};return at(y0+k)-at(y0)+V.fis*k}
+// Pure accounting step (transcribed in proofs/Proofs/ModelV2.lean): base b, parameters p, deviations x
+function v2accounts(b,p,x){const inc=(1-p.mImp)*(x.xc+x.xr+x.xT+x.xg)+(1-p.mInv)*x.xai+x.gT+x.gfx;
+ const r={inc,Sh:b.sh-x.xc-x.xT-x.xfx+p.hs*(1-p.tau)*inc,Ih:b.ih+x.xr,Sb:b.sb+(1-p.hs)*(1-p.tau)*inc,Ib:b.ib+x.xai,Sg:b.sg-x.xg+p.tau*inc,Ig:b.ig};
+ r.Bh=r.Sh-r.Ih;r.Bb=r.Sb-r.Ib;r.Bg=r.Sg-r.Ig;r.ca=r.Bh+r.Bb+r.Bg;
+ r.caTrade=((b.sh-b.ih)+(b.sb-b.ib)+(b.sg-b.ig))+x.gT+x.gfx-p.mImp*(x.xc+x.xr+x.xT+x.xg)-p.mInv*x.xai-x.xfx;
+ return r}
+// Largest borrower among the three domestic sectors (proven: whenever CA < 0, the chosen sector's balance is < 0).
+function v2label(r){if(r.ca>=0)return['Surplus','vc'];if(r.Bh<=r.Bb&&r.Bh<=r.Bg)return['Households','vd'];if(r.Bb<=r.Bg)return['Business','vb'];return['Government','vu']}
+function modelV2(){const K=6,o=[];const b=v2base(),SA=D.sector_accounts.latest,xs=SA.exports_share,cs=SA.household_consumption_share;
+ let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,ocrPrev:B.ocr,cpi:B.cpi,ng:B.ng,Ec:0,Tc:0,gap:0};
+ const pbar=1.4,mbar=0.9,ustar=4.5,p={mImp:E.mImp,mInv:E.mInv,tau:E.tau,hs:E.hs};
+ for(let k=1;k<=K;k++){
+  const mr=V.mig/(s.pop*1e6)*100,pg=E.nat+E.ePop*mr;
+  const lp=V.prod+E.eAI*(V.ai-2.4)-E.dil*(pg-pbar),gp=pg+lp;
+  const h=E.h0+E.eHm*(mr-mbar)+E.eHo*(V.ocr-3);
+  const c=E.c0+E.cH*h+E.cO*V.ocr+E.cP*(pg-pbar);
+  const ngRef=pg+0.8+s.cpi,exD=(c-ngRef)/100*s.debt;
+  const twi=E.fxR*(V.ocr-s.ocrPrev)+E.fxT*V.tot+E.fxC*(s.ca-E.caS); // NZD TWI % change (uses last year's CA)
+  const Ec=s.Ec+twi,Tc=s.Tc+V.tot;                                 // cumulative NZD and ToT moves since the latest data
+  const F=fiscalPath(k);
+  const x={xc:E.lam*exD+(1-E.rRes)*E.psi*(pg-pbar)+E.eY*(lp-0.8),  // household consumption above baseline
+   xr:E.rRes*E.psi*(pg-pbar),                                       // household residential investment
+   gT:E.xT*Tc, xT:0, xg:-F, xai:V.ai-2.4,                           // ToT income gain; government spending change; AI investment
+   gfx:-E.ptx*xs*Ec,                                                // exporters' NZ$ income from NZD moves
+   xfx:-E.pt*E.shM*cs*(1-E.eta)*Ec};                                // households' extra import bill from NZD moves
+  x.xT=E.muT*x.gT;
+  const A=v2accounts(b,p,x);
+  const gap=(1-E.mImp)*(x.xc+x.xr+x.xT+x.xg)+(1-E.mInv)*x.xai;     // demand above potential, % of GDP (level)
+  const g=gp+gap-s.gap;
+  const du=E.okun*(g-gp);const u=Math.max(2,s.u+du);
+  const imp=2-E.pt*twi;
+  const cpi=E.rho*s.cpi+(1-E.rho)*(2+E.mImp*(imp-2)+E.phi*(ustar-u));
+  const w=2+lp-E.om*(u-ustar);const rw=w-cpi;
+  const ng=g+cpi;const debt=s.debt*(1+c/100)/(1+ng/100);
+  const r=Object.assign({k,mr,pg,lp,gp,h,c,exD,X:gap,g,gpc:g-pg,du,u,twi,imp,cpi,w,rw,ng,debt,ddebt:debt-s.debt,pop:s.pop*(1+pg/100),dwell:s.pop*1e6*pg/100/E.hh,F,x},A);
+  o.push(r);s={pop:r.pop,debt,u,ca:A.ca,ocrPrev:V.ocr,cpi,ng,Ec,Tc,gap}}
+ return o}
+function model(){return MV===1?modelV1():modelV2()}
+
 // ---------- Charts ----------
 const shade={id:'shade',beforeDraw(ch){const s=ch.options.plugins.shade;if(!s)return;const{ctx,chartArea:a,scales:{x}}=ch;const x0=Math.max(a.left,x.getPixelForValue(s.from));ctx.save();ctx.fillStyle='rgba(123,63,196,.07)';ctx.fillRect(x0,a.top,a.right-x0,a.bottom-a.top);ctx.restore()}};
 Chart.register(shade);
-function ds(label,data,color,proj,extra={}){return Object.assign({label,data,borderColor:color,backgroundColor:color,borderWidth:proj?1.8:2,pointRadius:proj?(c=>c.raw&&c.raw.a?2:0):0,borderDash:proj?[6,4]:[],tension:0,spanGaps:true},extra)}
+function ds(label,data,color,proj,extra={}){return Object.assign({label,data,legendDot:!!proj,borderColor:color,backgroundColor:color,borderWidth:proj?1.8:2,pointRadius:proj?(c=>c.raw&&c.raw.a?2:0):0,borderDash:proj?[6,4]:[],tension:0,spanGaps:true},extra)}
+// Review comment (9 Dec 2026): scenario entries in each chart legend show a dot in the series colour, matching the dotted scenario lines.
+// Chart.js 4.4 can only switch a whole legend to point markers, so this plugin redraws just the scenario entries (datasets tagged legendDot by ds()).
+const legendDots={id:'legendDots',afterDraw(ch){const L=ch.legend;if(!L||!L.legendItems||!L.options.display)return;const ctx=ch.ctx,o=L.options.labels;
+ const fs=Chart.helpers.toFont(o.font).size,bw=o.boxWidth,bh=o.boxHeight??fs,ih=Math.max(fs,bh);
+ L.legendItems.forEach((it,i)=>{const d=ch.data.datasets[it.datasetIndex];if(!d||!d.legendDot)return;const hb=L.legendHitBoxes[i];if(!hb)return;
+  const x=hb.left,y=hb.top+Math.max((ih-bh)/2,0),cx=x+bw/2,cy=y+bh/2,r=Math.min(bw,bh)/2*0.8;
+  ctx.save();ctx.setLineDash([]);
+  // erase the filled box (including its 0.5px outline) so the card background shows through
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.fillRect(x-1.5,y-1.5,bw+3,bh+3);
+  ctx.globalCompositeOperation='source-over';
+  ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle=it.fillStyle||d.backgroundColor;ctx.fill();ctx.restore()})}};
+Chart.register(legendDots);
 const CH={};
 function mk(id,yLab,y2){const c=new Chart(document.getElementById(id),{type:'line',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false,axis:'x'},
  plugins:{legend:{labels:{boxWidth:12,font:{size:10}}},shade:{from:2100},tooltip:{callbacks:{label:i=>i.dataset.label+': '+fmt(i.parsed.y,Math.abs(i.parsed.y)>=100?0:2)}}},
@@ -121,6 +199,9 @@ const CHARTS=[
  ['c_gpc','Real GDP per head (quarterly, chain-volume NZ$)','NZ$',['gdp_per_capita'],M=>{const s=D.gdp_per_capita.series['Real GDP per capita'];return[ds('Real GDP per head',xy(s),C.g),ds('Scenario',pl(s,M,r=>r.gpc),C.g,1)]}],
  ['c_ca','Current account balance (% of GDP)','% GDP',['current_account'],M=>{const s=D.current_account.series['Current account % GDP'];return[ds('Current account',xy(s),C.k),ds('Scenario',pr(s,M,r=>r.ca),C.k,1)]}],
  ['c_un','Unemployment rate (%)','%',['unemployment'],M=>{const s=D.unemployment.series['Unemployment rate'];return[ds('Unemployment',xy(s),C.r),ds('Scenario',pr(s,M,r=>r.u),C.r,1)]}],
+ ['c_sec','Sector balances: net lending, % of GDP (year ended); they sum to the current account','% GDP',['sector_accounts','current_account'],M=>{const S=D.sector_accounts.series,dis=S['statistical discrepancy (% GDP)'],h=S['households net lending (% GDP)'],gv=S['government net lending (% GDP)'],bz=S['business net lending (% GDP)'].map((p,i)=>[p[0],p[1]-dis[i][1]]),ca=D.current_account.series['Current account % GDP'].filter(p=>p[0]>='2017-03');
+  const o=[ds('Households',xy(h),C.b),ds('Business (incl. statistical discrepancy)',xy(bz),C.o),ds('Government',xy(gv),C.r),ds('Current account',xy(ca),C.k,0,{borderWidth:1.2})];
+  if(M[0]&&M[0].Bh!=null)o.push(ds('Households scenario',pr(h,M,r=>r.Bh),C.b,1),ds('Business scenario',pr(bz,M,r=>r.Bb),C.o,1),ds('Government scenario',pr(gv,M,r=>r.Bg),C.r,1));return o},null,'wide'],
  ['c_rw','Real wage growth (annual %)','%',['wages'],M=>{const r=D.wages.series['Real wage growth (QES - CPI)'];return[ds('Real wage growth',xy(r),C.k),ds('Scenario',pr(r,M,q=>q.rw),C.k,1)]},null,'wide']];
 // ---------- Annual history (June years) ----------
 function hist(){const J=(s,y)=>at(s,y+'-06');const dh=debtHist();const out=[];
@@ -133,14 +214,22 @@ function verdict(dd,du,ca){if(dd>=0.5&&du<0.2)return['1: debt','vd'];if(dd<0.5&&
 function corr(a,b){const n=a.length,ma=a.reduce((x,y)=>x+y)/n,mb=b.reduce((x,y)=>x+y)/n;let s=0,sa=0,sb=0;for(let i=0;i<n;i++){s+=(a[i]-ma)*(b[i]-mb);sa+=(a[i]-ma)**2;sb+=(b[i]-mb)**2}return s/Math.sqrt(sa*sb)}
 
 // ---------- Render ----------
+function renderV2(M,y0){const b=v2base(),B0={h:b.sh-b.ih,b:b.sb-b.ib,g:b.sg-b.ig},f=v=>fmt(v,1);
+ document.getElementById('adjm').innerHTML='<tr><th>Year</th><th>CA</th><th>House&shy;holds</th><th>Busi&shy;ness</th><th>Govt</th><th>Δ debt</th><th>Δ unemp.</th><th>Largest borrower</th></tr>'+M.slice(0,4).map(r=>{const v=v2label(r);return`<tr><td>${y0+r.k}</td><td>${f(r.ca)}</td><td>${f(r.Bh)}</td><td>${f(r.Bb)}</td><td>${f(r.Bg)}</td><td>${sg(r.ddebt)}</td><td>${sg(r.du,2)}</td><td class="verdict ${v[1]}">${v[0]}</td></tr>`}).join('');
+ const L=M[3],cum=M.slice(0,4).reduce((a,r)=>[a[0]+r.ddebt,a[1]+r.du],[0,0]),dh=L.Bh-B0.h,db=L.Bb-B0.b,dg=L.Bg-B0.g,dca=L.ca-B.ca;
+ const big=[['households',dh],['business',db],['government',dg]].sort((p,q)=>Math.abs(q[1])-Math.abs(p[1]))[0];
+ const path=(dh<=-0.5&&cum[0]>2)?'<b>path 1</b>: households borrow more (their balance falls as mortgage debt rises)':(cum[1]>=0.5&&dh+db>=0.5)?'<b>path 2</b>: weaker demand and higher unemployment push private saving up':Math.abs(dg)>=Math.max(Math.abs(dh),Math.abs(db))?'mainly the <b>government</b> balance':'mainly the <b>'+big[0]+'</b> balance';
+ document.getElementById('adjtxt').innerHTML=`By ${y0+4}: current account <b>${fmt(L.ca)}% of GDP</b> = households ${sg(L.Bh)} + business ${sg(L.Bb)} + government ${sg(L.Bg)}. Since the latest data the current account moves ${sg(dca)}pp: households ${sg(dh)}, business ${sg(db)}, government ${sg(dg)}; mortgage debt/GDP ${sg(cum[0])}pp, unemployment ${sg(cum[1])}pp. The change runs through ${path}. The sector balances always add up to the current account.`;
+ const d=document.getElementById('adjdef');if(d)d.innerHTML='Balances are saving minus investment by sector, % of GDP (model v2). They add up to the current account every year. <i>Largest borrower</i> is the sector with the biggest deficit; when the current account is in deficit, at least one sector must be borrowing. Path 1: household balance falls 0.5pp or more while debt/GDP rises 2pp or more over four years. Path 2: unemployment rises 0.5pp or more while private (household + business) saving rises. <a href="?model=v1">Show the previous model (v1)</a>.'}
 function render(){const M=model();
  for(const[id,,,,fn]of CHARTS){const c=CH[id];c.data.datasets=fn(M);const p=c.data.datasets.find(x=>x.borderDash.length);c.options.plugins.shade.from=p?p.data[0].x:2100;c.update()}
  const y0=Math.floor(t(last(D.unemployment.series['Unemployment rate'])[0]));
  // adjustment (model)
+ if(MV===2){renderV2(M,y0)}else{
  document.getElementById('adjm').innerHTML='<tr><th>Year</th><th>CA</th><th>Δ debt</th><th>Δ unemp.</th><th>Path</th></tr>'+M.slice(0,4).map(r=>{const v=verdict(r.ddebt,r.du,r.ca);return`<tr><td>${y0+r.k}</td><td>${fmt(r.ca)}</td><td>${sg(r.ddebt)}</td><td>${sg(r.du,2)}</td><td class="verdict ${v[1]}">${v[0]}</td></tr>`}).join('');
  const L=M[3];const cum=M.slice(0,4).reduce((a,r)=>[a[0]+r.ddebt,a[1]+r.du],[0,0]);
  document.getElementById('adjtxt').innerHTML=`By ${y0+4}: current account <b>${fmt(L.ca)}% of GDP</b>, mortgage debt/GDP <b>${sg(cum[0])}pp</b> to ${fmt(L.debt,0)}%, unemployment <b>${sg(cum[1])}pp</b> to ${fmt(L.u)}%. `+
-  (cum[0]>2&&cum[1]<0.5?'In this scenario the identity balances mainly through <b>path 1, more household debt</b>.':cum[1]>=0.5&&cum[0]<2?'In this scenario the identity balances mainly through <b>path 2, higher saving and unemployment</b>.':cum[0]>2&&cum[1]>=0.5?'In this scenario <b>both paths</b> operate: debt and unemployment both rise.':'In this scenario the deficit narrows <b>without much of either path</b>, through the model’s NZD and mean-reversion terms.');
+  (cum[0]>2&&cum[1]<0.5?'In this scenario the identity balances mainly through <b>path 1, more household debt</b>.':cum[1]>=0.5&&cum[0]<2?'In this scenario the identity balances mainly through <b>path 2, higher saving and unemployment</b>.':cum[0]>2&&cum[1]>=0.5?'In this scenario <b>both paths</b> operate: debt and unemployment both rise.':'In this scenario the deficit narrows <b>without much of either path</b>, through the model’s NZD and mean-reversion terms.');}
  for(const d of DRV){const v=V[d[0]];document.getElementById('o_'+d[0]).textContent=(d[0]=='mig'?fmt(v,0):fmt(v,d[7]))+(d[6]?' '+d[6]:'')}
  for(const e of EL){document.getElementById('oe_'+e[0]).textContent=fmt(E[e[0]],e[5]<0.1?2:e[5]<1?1:0)}}
 
@@ -169,7 +258,8 @@ House prices h = h0 + eHm·(m − 0.9) + eHo·(OCR − 3). Mortgage credit c = c
 Demand impulse X = lam·excess borrowing + psi·(pg − 1.4) + 0.1·ToT + eY·(lp − 0.8). Investment impulse XI = AI investment − 2.4 (year 1). GDP growth = potential + (1 − mImp)·X + (1 − mInv)·XI.<br>
 Current account CA = CA₋₁ + caR·(caS − CA₋₁) − mImp·X − mInv·XI + caT·ToT. Unemployment Δu = okun·(GDP − potential).<br>
 TWI % = fxR·ΔOCR + fxT·ToT + fxC·(CA − caS). Import prices = 2 − pt·TWI%. CPI = rho·CPI₋₁ + (1 − rho)·(2 + mImp·(import prices − 2) + phi·(4.5 − u)). Projection lines are drawn as a smooth cubic (Hermite) bridge from the latest actual through the annual model points, sampled quarterly.<br>
-Wages = 2 + lp − om·(u − 4.5). Real wages = wages − CPI. Debt/GDP grows by (1 + c)/(1 + nominal GDP growth).</p>`}
+Wages = 2 + lp − om·(u − 4.5). Real wages = wages − CPI. Debt/GDP grows by (1 + c)/(1 + nominal GDP growth).</p>`;
+ if(MV===2)document.getElementById('eqs').innerHTML=`<p><b>Model v2 (shown).</b> Each sector's saving S and investment I start at the latest published values (Stats NZ sector accounts, year ended June 2026; business saving is the residual that matches the latest current account). Deviations from those levels (% of GDP): household consumption xc = lam·excess borrowing + (1 − rRes)·psi·(pg − 1.4) + eY·(lp − 0.8); residential investment xr = rRes·psi·(pg − 1.4); terms-of-trade income gT = xT·(cumulative ToT %), of which muT is spent; government spending xg = −(Treasury PREFU path change + fiscal slider × years); AI investment xai = AI − 2.4; exporters' income from the NZD gfx = −ptx·exports·(cumulative TWI %); households' extra import bill xfx = −pt·shM·consumption·(1 − eta)·(cumulative TWI %).<br>Domestic income created inc = (1 − mImp)·(xc + xr + xT + xg) + (1 − mInv)·xai + gT + gfx; government gets tau·inc, households hs·(1 − tau)·inc, business the rest.<br>S_h = S_h0 − xc − xT − xfx + hs(1 − tau)·inc; I_h = I_h0 + xr; S_b = S_b0 + (1 − hs)(1 − tau)·inc; I_b = I_b0 + xai; S_g = S_g0 − xg + tau·inc; I_g = I_g0.<br><b>CA = (S_h − I_h) + (S_b − I_b) + (S_g − I_g)</b>, proven in Lean equal to CA0 + gT + gfx − mImp·(xc + xr + xT + xg) − mInv·xai − xfx for every input. There is no mean-reversion term.<br>TWI % = fxR·ΔOCR + fxT·ToT + fxC·(last year's CA − caS). GDP growth = potential + change in demand above potential, (1 − mImp)·(xc + xr + xT + xg) + (1 − mInv)·xai. Δu = okun·(GDP − potential). CPI, wages, house prices and mortgage credit are as in v1.</p>`+document.getElementById('eqs').innerHTML.replace('<p>','<p><b>Model v1 (</b><a href="?model=v1">view</a><b>):</b> ')}
 
 function snapshot(){const r=[];const L=(k,s)=>last(D[k].series[s]);const fx=D.fx.latest_daily;const dh=last(debtHist());
  r.push(['Net migration, 12 months to',L('migration','Net migration (12 months)')[0],fmt(L('migration','Net migration (12 months)')[1],0),D.migration]);

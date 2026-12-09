@@ -1,0 +1,420 @@
+{
+ "generated": "2026-12-09",
+ "model_file": "nz/model.js (model() function, unchanged)",
+ "verdict": "IDENTITY NOT ENFORCED. The model has no saving, investment, government-balance or foreign-financing variable, so S - I = CA cannot even be written in it. The current account is set by its own equation; household debt and unemployment are set by other equations.",
+ "equations": {
+  "ca": "ca_k = ca_{k-1} + caR*(caS - ca_{k-1}) - mImp*X - mInv*XI + caT*tot",
+  "matched_terms": "-mImp*X and -mInv*XI: extra spending that domestic output does not supply leaks to imports. Output rises by (1-mImp)*X and (1-mInv)*XI in the same step (g = gp + (1-mImp)*X + (1-mInv)*XI), so these two terms do respect the expenditure identity.",
+  "unmatched_terms": "caR*(caS - ca_{k-1}) (mean reversion to a long-run level) and caT*tot (terms of trade) move the current account with no offsetting change in any modelled domestic balance."
+ },
+ "grid": {
+  "points": 3125,
+  "sliders": {
+   "mig": [
+    -40000,
+    5000,
+    50000,
+    95000,
+    140000
+   ],
+   "ocr": [
+    0.25,
+    1.9375,
+    3.625,
+    5.3125,
+    7
+   ],
+   "prod": [
+    -1,
+    0.75,
+    2.5,
+    4.25,
+    6
+   ],
+   "ai": [
+    0,
+    2,
+    4,
+    6,
+    8
+   ],
+   "tot": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+   ]
+  },
+  "years_checked": 4
+ },
+ "decomposition_reproduces_model_ca_max_abs_error_pp": 2.220446049250313e-15,
+ "share_of_4yr_current_account_movement_with_no_matching_domestic_variable": {
+  "median": 0.5175195012471516,
+  "p10": 0.22508735597567095,
+  "p90": 0.7516691556922976,
+  "max": 0.9514455894705417,
+  "pooled": 0.5176672514167611
+ },
+ "persistent_deficit_below_minus_2pct_all_4_years_in_n_settings": 2328,
+ "of_which_page_verdict_is_Neither_in_all_4_years": 1389,
+ "example_settings_with_deficit_but_no_offsetting_path": [
+  {
+   "v": {
+    "mig": -40000,
+    "ocr": 0.25,
+    "prod": 2.5,
+    "ai": 2,
+    "tot": -8,
+    "fis": 0
+   },
+   "rows": [
+    {
+     "k": 1,
+     "ca": -4.59,
+     "ddebt_pp": -0.24,
+     "du_pp": 0.17,
+     "verdict": "Neither"
+    },
+    {
+     "k": 2,
+     "ca": -5.91,
+     "ddebt_pp": -0.2,
+     "du_pp": 0.12,
+     "verdict": "Neither"
+    },
+    {
+     "k": 3,
+     "ca": -6.99,
+     "ddebt_pp": -0.11,
+     "du_pp": 0.09,
+     "verdict": "Neither"
+    },
+    {
+     "k": 4,
+     "ca": -7.89,
+     "ddebt_pp": -0.05,
+     "du_pp": 0.08,
+     "verdict": "Neither"
+    }
+   ]
+  },
+  {
+   "v": {
+    "mig": -40000,
+    "ocr": 0.25,
+    "prod": 2.5,
+    "ai": 2,
+    "tot": -4,
+    "fis": 0
+   },
+   "rows": [
+    {
+     "k": 1,
+     "ca": -3.89,
+     "ddebt_pp": -0.4,
+     "du_pp": 0.1,
+     "verdict": "Neither"
+    },
+    {
+     "k": 2,
+     "ca": -4.66,
+     "ddebt_pp": -0.32,
+     "du_pp": 0.03,
+     "verdict": "Neither"
+    },
+    {
+     "k": 3,
+     "ca": -5.32,
+     "ddebt_pp": -0.2,
+     "du_pp": 0.01,
+     "verdict": "Neither"
+    },
+    {
+     "k": 4,
+     "ca": -5.88,
+     "ddebt_pp": -0.12,
+     "du_pp": -0.01,
+     "verdict": "Neither"
+    }
+   ]
+  },
+  {
+   "v": {
+    "mig": -40000,
+    "ocr": 0.25,
+    "prod": 2.5,
+    "ai": 2,
+    "tot": 0,
+    "fis": 0
+   },
+   "rows": [
+    {
+     "k": 1,
+     "ca": -3.19,
+     "ddebt_pp": -0.56,
+     "du_pp": 0.03,
+     "verdict": "Neither"
+    },
+    {
+     "k": 2,
+     "ca": -3.42,
+     "ddebt_pp": -0.43,
+     "du_pp": -0.05,
+     "verdict": "Neither"
+    },
+    {
+     "k": 3,
+     "ca": -3.66,
+     "ddebt_pp": -0.28,
+     "du_pp": -0.08,
+     "verdict": "Neither"
+    },
+    {
+     "k": 4,
+     "ca": -3.88,
+     "ddebt_pp": -0.18,
+     "du_pp": -0.11,
+     "verdict": "Neither"
+    }
+   ]
+  }
+ ],
+ "defaults_used": {
+  "mig": 22500,
+  "ocr": 2.75,
+  "prod": 0.8,
+  "ai": 2.4,
+  "tot": 0,
+  "fis": 0,
+  "note": "terms of trade default set to 0 here (the page computes a fuel-normalised default from data)"
+ },
+ "default_run": [
+  {
+   "k": 1,
+   "ca": -3.2,
+   "ddebt_pp": 0.27,
+   "du_pp": 0.11,
+   "verdict": "Neither",
+   "impulse": 0.16,
+   "reversion": -0.16,
+   "tot": 0
+  },
+  {
+   "k": 2,
+   "ca": -3.26,
+   "ddebt_pp": 0.47,
+   "du_pp": 0.07,
+   "verdict": "Neither",
+   "impulse": 0.099,
+   "reversion": -0.16,
+   "tot": 0
+  },
+  {
+   "k": 3,
+   "ca": -3.36,
+   "ddebt_pp": 0.62,
+   "du_pp": 0.04,
+   "verdict": "1: debt",
+   "impulse": 0.053,
+   "reversion": -0.148,
+   "tot": 0
+  },
+  {
+   "k": 4,
+   "ca": -3.47,
+   "ddebt_pp": 0.73,
+   "du_pp": 0.01,
+   "verdict": "1: debt",
+   "impulse": 0.018,
+   "reversion": -0.129,
+   "tot": 0
+  }
+ ],
+ "v2": {
+  "grid_points": 15625,
+  "years_checked": 6,
+  "sliders_added": {
+   "fis": [
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1
+   ]
+  },
+  "max_abs_ca_minus_trade_and_income_route": 1.021405182655144e-14,
+  "max_abs_sum_private_government_foreign": 0,
+  "max_abs_ca_minus_S_minus_I": 3.552713678800501e-15,
+  "share_of_ca_movement_with_no_matching_domestic_variable": 0,
+  "deficit_years": 91174,
+  "label_counts": {
+   "Government": 43335,
+   "Households": 22518,
+   "Surplus": 2576,
+   "Business": 25321
+  },
+  "label_not_a_borrower_when_deficit": 0,
+  "neither_labels": 0,
+  "default_comparison": [
+   {
+    "k": 1,
+    "ca_v1": -3.2,
+    "ca_v2": -2.98,
+    "u_v1": 5.81,
+    "u_v2": 5.91,
+    "debt_v1": 87.7,
+    "debt_v2": 88,
+    "Bh": 0.31,
+    "Bb": 0.68,
+    "Bg": -3.97,
+    "label_v2": "Government"
+   },
+   {
+    "k": 2,
+    "ca_v1": -3.26,
+    "ca_v2": -2.81,
+    "u_v1": 5.88,
+    "u_v2": 6.08,
+    "debt_v1": 88.2,
+    "debt_v2": 88.9,
+    "Bh": -0.22,
+    "Bb": 0.43,
+    "Bg": -3.02,
+    "label_v2": "Government"
+   },
+   {
+    "k": 3,
+    "ca_v1": -3.36,
+    "ca_v2": -2.7,
+    "u_v1": 5.92,
+    "u_v2": 6.23,
+    "debt_v1": 88.8,
+    "debt_v2": 90,
+    "Bh": -0.66,
+    "Bb": 0.2,
+    "Bg": -2.23,
+    "label_v2": "Government"
+   },
+   {
+    "k": 4,
+    "ca_v1": -3.47,
+    "ca_v2": -2.69,
+    "u_v1": 5.94,
+    "u_v2": 6.32,
+    "debt_v1": 89.5,
+    "debt_v2": 91,
+    "Bh": -0.96,
+    "Bb": 0.05,
+    "Bg": -1.78,
+    "label_v2": "Government"
+   },
+   {
+    "k": 5,
+    "ca_v1": -3.58,
+    "ca_v2": -2.67,
+    "u_v1": 5.93,
+    "u_v2": 6.41,
+    "debt_v1": 90.4,
+    "debt_v2": 92.3,
+    "Bh": -1.24,
+    "Bb": -0.11,
+    "Bg": -1.32,
+    "label_v2": "Government"
+   },
+   {
+    "k": 6,
+    "ca_v1": -3.69,
+    "ca_v2": -2.81,
+    "u_v1": 5.91,
+    "u_v2": 6.39,
+    "debt_v1": 91.2,
+    "debt_v2": 93.3,
+    "Bh": -1.33,
+    "Bb": -0.13,
+    "Bg": -1.34,
+    "label_v2": "Government"
+   }
+  ],
+  "example_old_neither_case": [
+   {
+    "k": 1,
+    "ca_v1": -3.89,
+    "ca_v2": -2.45,
+    "u_v1": 5.8,
+    "u_v2": 5.88,
+    "debt_v1": 87,
+    "debt_v2": 87.3,
+    "Bh": -0.08,
+    "Bb": 1.35,
+    "Bg": -3.72,
+    "label_v2": "Government"
+   },
+   {
+    "k": 2,
+    "ca_v1": -4.66,
+    "ca_v2": -2.59,
+    "u_v1": 5.83,
+    "u_v2": 6.16,
+    "debt_v1": 86.7,
+    "debt_v2": 87.9,
+    "Bh": -0.47,
+    "Bb": 0.86,
+    "Bg": -2.98,
+    "label_v2": "Government"
+   },
+   {
+    "k": 3,
+    "ca_v1": -5.32,
+    "ca_v2": -2.79,
+    "u_v1": 5.84,
+    "u_v2": 6.37,
+    "debt_v1": 86.5,
+    "debt_v2": 88.5,
+    "Bh": -0.87,
+    "Bb": 0.45,
+    "Bg": -2.37,
+    "label_v2": "Government"
+   },
+   {
+    "k": 4,
+    "ca_v1": -5.88,
+    "ca_v2": -3.08,
+    "u_v1": 5.82,
+    "u_v2": 6.52,
+    "debt_v1": 86.4,
+    "debt_v2": 89.2,
+    "Bh": -1.12,
+    "Bb": 0.13,
+    "Bg": -2.08,
+    "label_v2": "Government"
+   },
+   {
+    "k": 5,
+    "ca_v1": -6.35,
+    "ca_v2": -3.33,
+    "u_v1": 5.79,
+    "u_v2": 6.68,
+    "debt_v1": 86.3,
+    "debt_v2": 90,
+    "Bh": -1.35,
+    "Bb": -0.19,
+    "Bg": -1.79,
+    "label_v2": "Government"
+   },
+   {
+    "k": 6,
+    "ca_v1": -6.73,
+    "ca_v2": -3.71,
+    "u_v1": 5.76,
+    "u_v2": 6.73,
+    "debt_v1": 86.3,
+    "debt_v2": 90.6,
+    "Bh": -1.38,
+    "Bb": -0.37,
+    "Bg": -1.96,
+    "label_v2": "Government"
+   }
+  ]
+ }
+}
