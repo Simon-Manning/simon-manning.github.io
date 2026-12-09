@@ -3,6 +3,8 @@ const IDS=['migration','unemployment','wages','work_visas','current_account','tr
 // Model version: v2 (sector saving/investment, identity-consistent) by default; ?model=v1 shows the previous model.
 const MV=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('model')==='v1')?1:2;
 const END=2031.0,D={};
+// Review (9 Dec 2026): "What this does" box and "Model notes and Lean proofs" section describe v2; in ?model=v1 show the short v1 note instead.
+if(MV===1)for(const [a,b] of [['wtd-v2','wtd-v1'],['notes-v2','notes-v1']]){const x=document.getElementById(a),y=document.getElementById(b);if(x&&y){x.hidden=true;y.hidden=false}}
 const t=p=>{const[y,m]=p.split('-').map(Number);return y+(m-0.5)/12};
 const last=a=>a[a.length-1];
 const fmt=(v,d=1)=>v==null||isNaN(v)?'–':(+v).toLocaleString('en-NZ',{minimumFractionDigits:d,maximumFractionDigits:d});
