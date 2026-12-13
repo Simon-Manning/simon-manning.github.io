@@ -1,10 +1,10 @@
 {
- "source_history": "US Census Bureau/BEA FT-900 Exhibit 6 (September 2026 release, 4 Nov 2026)",
+ "source_history": "US Census Bureau/BEA FT-900 Exhibit 6 (October 2026 release, 8 Dec 2026 US / 9 Dec NZT; 2026 months revised)",
  "source_history_url": "https://www.census.gov/foreign-trade/Press-Release/current_press_release/index.html",
- "source_latest": "US Census Bureau, Advance economic indicators: October 2026 (27 Nov 2026), via FRED release table",
- "source_latest_url": "https://fred.stlouisfed.org/release/tables?eid=205504&rid=435",
- "next_release": "Full October FT-900 on 8 Dec 2026 (US), 9 Dec NZT; November advance later in December",
- "fetched": "2026-12-07",
+ "source_latest": "US Census Bureau/BEA, U.S. International Trade in Goods and Services, October 2026 (FT-900, Exhibit 6), 8 Dec 2026",
+ "source_latest_url": "https://www.census.gov/foreign-trade/Press-Release/current_press_release/ft900.pdf",
+ "next_release": "November advance goods figures in late December (US); full November FT-900 on 7 Jan 2027 (US), 8 Jan NZT",
+ "fetched": "2026-12-14",
  "series": [
   {
    "month": "2025-01",
@@ -208,23 +208,24 @@
   },
   {
    "month": "2026-09",
-   "imports_bn": 344.2,
+   "imports_bn": 344.1,
    "capital_bn": 158.0,
    "consumer_bn": 59.8,
    "capital_share": 45.9,
    "consumer_share": 17.4,
-   "goods_deficit_bn": 135.1,
+   "goods_deficit_bn": 135.2,
    "basis": "Census basis, seasonally adjusted"
   },
   {
    "month": "2026-10",
-   "imports_bn": 365.3,
-   "capital_bn": 171.4,
-   "consumer_bn": 61.4,
-   "capital_share": 46.9,
+   "imports_bn": 367.1,
+   "capital_bn": 172.5,
+   "consumer_bn": 61.7,
+   "capital_share": 47.0,
    "consumer_share": 16.8,
-   "goods_deficit_bn": 149.5,
-   "basis": "Census basis, seasonally adjusted, advance estimate"
+   "goods_deficit_bn": 149.7,
+   "basis": "Census basis, seasonally adjusted"
   }
- ]
+ ],
+ "latest_status": "final October (FT-900), revising the 27 Nov advance estimate"
 }
