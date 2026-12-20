@@ -1,66 +1,66 @@
 [
  {
-  "id": "2131466959531442389",
-  "user": "OpenAI",
-  "created_at": "2026-12-11T19:11:38.000Z",
-  "likes": 90556,
-  "url": "https://x.com/OpenAI/status/2131466959531442389",
-  "text": "GPT-6.3 Astra can build things end to end that no model could before.\n\nIncluding this video.\n\nIt sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way.\n\nRolling out today, with 3x more usage for Plus, Pro, and Business vs https://t.co/HaLQeKcltK"
- },
- {
-  "id": "2131470192236515461",
-  "user": "sama",
-  "created_at": "2026-12-11T19:24:29.000Z",
-  "likes": 58547,
-  "url": "https://x.com/sama/status/2131470192236515461",
-  "text": "GPT-6.3 Astra is here!\n\nPlease forgive us for the last model. We are so back. Team really cooked.\n\nIt made its own launch video and I love it. https://t.co/GAS9kKodIL"
- },
- {
-  "id": "2131482624455745896",
+  "id": "2133743338071212488",
   "user": "elonmusk",
-  "created_at": "2026-12-11T20:13:53.000Z",
-  "likes": 27083,
-  "url": "https://x.com/elonmusk/status/2131482624455745896",
-  "text": "Agents will use 1000X more tokens than humans within 2 to 3 years https://t.co/9FYFuSueOE"
+  "created_at": "2026-12-18T01:57:09.000Z",
+  "likes": 40509,
+  "url": "https://x.com/elonmusk/status/2133743338071212488",
+  "text": "Grok 1.7T is in RL and releases next week as Grok 4.8. Major improvement over Grok 4.7, but not yet a leading model. Grok 1.8T, which is looped and has much improved data, finishes training next week, then moves to RL and releases in about 3 or 4 weeks as Grok 4.9. All signs https://t.co/admjNNcma6"
  },
  {
-  "id": "2131129311134650805",
-  "user": "OpenAI",
-  "created_at": "2026-12-10T20:49:56.000Z",
-  "likes": 9052,
-  "url": "https://x.com/OpenAI/status/2131129311134650805",
-  "text": "GPT-6.2 Astra wrote its own software to analyze raw cryo-electron microscopy images into a 3D map of a protein in hours—an analysis that usually takes weeks.\n\nIts maps capture fine molecular details that can help scientists understand how drugs bind to proteins and guide the https://t.co/xPrggYL7jx"
- },
- {
-  "id": "2131077945620086944",
-  "user": "sundarpichai",
-  "created_at": "2026-12-10T17:25:50.000Z",
-  "likes": 7848,
-  "url": "https://x.com/sundarpichai/status/2131077945620086944",
-  "text": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for real-time voice agents and long-form audio.\n\nGemini Transcribe Live 1 ranks #1 on Voice Arena for streaming, staying accurate even with accented speech and background chatter. \n\nGemini https://t.co/oEo6WXkOqF"
- },
- {
-  "id": "2131026645905551768",
-  "user": "GoogleDeepMind",
-  "created_at": "2026-12-10T14:01:59.000Z",
-  "likes": 6379,
-  "url": "https://x.com/GoogleDeepMind/status/2131026645905551768",
-  "text": "AlphaFold mapped the 3D shapes of 200M+ proteins. Now we're decoding how they communicate with each other.\n\nMeet AlphaFold Kinome: an AI model that predicts how cells process signals - bringing us one step closer to creating a virtual cell. 🧵 https://t.co/BCgBhun4ok"
- },
- {
-  "id": "2131009276743188762",
-  "user": "KobeissiLetter",
-  "created_at": "2026-12-10T12:52:58.000Z",
-  "likes": 5556,
-  "url": "https://x.com/KobeissiLetter/status/2131009276743188762",
-  "text": "BREAKING: Elon Musk warns that there is \"little hope\" for non-investment grade AI companies without other major sources of income to raise debt.\n\nThis comes after Nscale announced it is pausing construction of a major data center for Anthropic, $ANT, in West Virginia due to"
- },
- {
-  "id": "2130790798488994004",
+  "id": "2133613460378243115",
   "user": "AnthropicAI",
-  "created_at": "2026-12-09T22:24:49.000Z",
-  "likes": 4413,
-  "url": "https://x.com/AnthropicAI/status/2130790798488994004",
-  "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. \n\nWe recommend that AI developers filter high-risk data out of pretraining: https://t.co/HEF3DmeJiT"
+  "created_at": "2026-12-17T17:21:04.000Z",
+  "likes": 28708,
+  "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+  "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them. https://t.co/HtT3We1ZCj https://t.co/kA71HFnQiu"
+ },
+ {
+  "id": "2133230996388827377",
+  "user": "sundarpichai",
+  "created_at": "2026-12-16T16:01:17.000Z",
+  "likes": 25621,
+  "url": "https://x.com/sundarpichai/status/2133230996388827377",
+  "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering https://t.co/DpMOXZnTLo"
+ },
+ {
+  "id": "2133960979360985268",
+  "user": "OpenAI",
+  "created_at": "2026-12-18T16:21:59.000Z",
+  "likes": 24911,
+  "url": "https://x.com/OpenAI/status/2133960979360985268",
+  "text": "A voice model that can listen, speak, and see—all at the same time. GPT-Live-1.2 brings: - Live video to talk about what you’re seeing - Better reasoning and instruction following - Screen sharing to show what’s happening on your phone - 15 new voices in ChatGPT and more https://t.co/gqC52aBDCs"
+ },
+ {
+  "id": "2133656852638634030",
+  "user": "DarioAmodei",
+  "created_at": "2026-12-17T20:13:29.000Z",
+  "likes": 21264,
+  "url": "https://x.com/DarioAmodei/status/2133656852638634030",
+  "text": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. AI has made this pattern-spotting far easier—in fact, it has now reached a point where it is good enough at spotting patterns that it can arrive at genuinely good ideas for scientific research. Our life sciences team has been working with Claude agents to dig through DNA and other data, and they’ve uncovered tens of thousands of new ideas for scientists to explore. We’re sharing some of the most well-supported (and potentially impactful) ones today as Claude Conjectures. All of these ideas still need confirmation, usually by lab experiment. We’ve started testing a few of them in our own lab, but we want the scientific community to join us. So we’re providing up to $100 million in grants and Claude credits to support scientists to explore these conjectures independently. The Claude Conjectures project is itself an experiment. We don’t know for sure if this is the right way to work with the scientific community, and we’re very open to feedback on how we could do it in ways that would, ultimately, lead to better science. In my essay Machines of Loving Grace, I wrote about how some discoveries have had a disproportionate impact on scientific progress—for example, those that allow us to flexibly yet precisely intervene in biological systems, such as gene editing. Some of the conjectures we’re sharing today have the potential to be such techniques. One is a new family of RNA-guided enzymes that cut DNA (which our researchers have named FRIDGE)—after the Claude agents described it, our team experimentally validated it in just two weeks. We don’t yet know if this will be a useful tool, but this work shows that Claude can help us identify and characterize these systems quickly. Biology is, to me, the most obvious area where AI can have major benefits for humanity. It is already being applied to several stages of the research process (from helping write grant applications to operating lab machinery), but until now it has only made modest contributions to generating research ideas. These are early days, but we hope that reading Claude Conjectures will convince scientists that this has begun to change."
+ },
+ {
+  "id": "2133964274292982215",
+  "user": "OfficialLoganK",
+  "created_at": "2026-12-18T16:35:04.000Z",
+  "likes": 19637,
+  "url": "https://x.com/OfficialLoganK/status/2133964274292982215",
+  "text": "Introducing Gemini Helium, our new model for everyday tasks, punching way above its weight class, with the same cost as Gemini Hydrogen ($1.5 in, $7 out) , but much more intelligence and cheaper in real world use. Available in the API, AI Studio, Antigravity, Gemini App, etc! https://t.co/14TqG9rg9y"
+ },
+ {
+  "id": "2134671113447731499",
+  "user": "elonmusk",
+  "created_at": "2026-12-20T15:23:48.000Z",
+  "likes": 15097,
+  "url": "https://x.com/elonmusk/status/2134671113447731499",
+  "text": "“Training on your data” in the case of Grok @Bot actually just means being able to figure what to fix when Bot makes mistakes. It’s like Tesla FSD: We don’t need another million easy examples where the AI/SI gets everything right. What we need to improve Grok Bot are cases"
+ },
+ {
+  "id": "2132706969311973501",
+  "user": "KobeissiLetter",
+  "created_at": "2026-12-15T05:18:59.000Z",
+  "likes": 8832,
+  "url": "https://x.com/KobeissiLetter/status/2132706969311973501",
+  "text": "BREAKING: Nvidia, $NVDA, has given Amazon, $AMZN, up to 364 days to pay for tens of billions of Dollars worth of AI chips, per FT. In a separate deal, Nvidia has given Meta, $META, 90 days to pay for its AI chips. Both agreements allow Nvidia to recognize revenue in 2026 despite not yet receiving payment. As a result, Nvidia's accounts receivable more than doubled between the end of January and October. The company's average payment collection period rose from 51 to 64 days."
  }
 ]
