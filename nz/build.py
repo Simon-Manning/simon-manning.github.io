@@ -25,9 +25,17 @@ log = []
 
 
 def get(url, binary=True):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=180) as r:
-        b = r.read()
+    import time
+    b = b''
+    for attempt in range(8):
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=180) as r:
+            b = r.read()
+        # Stats NZ sometimes returns a short Incapsula challenge page instead of the file.
+        if len(b) < 4000 and (b'Incapsula' in b or b'_Incapsula' in b or b.startswith(b'<html')):
+            time.sleep(0.8)
+            continue
+        break
     return b if binary else b.decode('utf-8', 'replace')
 
 
@@ -150,7 +158,10 @@ def build_wages():
 
 
 def build_bop():
-    rows, rel = stats_csv(r'balance-of-payments-and-international-investment-position-.*\.csv')
+    try:
+        rows, rel = stats_csv(r'balance-of-payments-and-international-investment-position-.*\.csv')
+    except RuntimeError:  # Sep 2026 quarter onward: published as a .zip containing one CSV
+        rows, rel = stats_csv(r'balance-of-payments-and-international-investment-position-.*-quarter\.zip', member=r'\.csv$')
     m = lambda ref: [[p, round(v / 1000, 2)] for p, v in trim(series(rows, ref))]  # $m -> $b
     write('current_account', dict(title='Current account balance', unit='% of GDP', freq='quarterly (annual, year ended)',
           source='Stats NZ, Balance of payments: current account balance % GDP (BOPQ.S06AR00CABTOGDP); year-ended balance (BOPQ.S06AC200000000D)',
