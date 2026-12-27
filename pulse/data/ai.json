@@ -1,66 +1,66 @@
 [
  {
-  "id": "2133743338071212488",
+  "id": "2136222634945790377",
   "user": "elonmusk",
-  "created_at": "2026-12-18T01:57:09.000Z",
-  "likes": 40509,
-  "url": "https://x.com/elonmusk/status/2133743338071212488",
-  "text": "Grok 1.7T is in RL and releases next week as Grok 4.8. Major improvement over Grok 4.7, but not yet a leading model. Grok 1.8T, which is looped and has much improved data, finishes training next week, then moves to RL and releases in about 3 or 4 weeks as Grok 4.9. All signs https://t.co/admjNNcma6"
+  "created_at": "2026-12-24T22:08:59.000Z",
+  "likes": 61294,
+  "url": "https://x.com/elonmusk/status/2136222634945790377",
+  "text": "We decided to go with the 1.8T looped model for Grok 4.8, as it far outperformed the 1.7T unlooped. The 1.8T is now in RL and climbing. Will release at least a beta version of it shortly after Christmas.\n\nThe 3.6T looped model has started training and has a lot more unique training data. About 20 days to completion."
  },
  {
-  "id": "2133613460378243115",
-  "user": "AnthropicAI",
-  "created_at": "2026-12-17T17:21:04.000Z",
-  "likes": 28708,
-  "url": "https://x.com/AnthropicAI/status/2133613460378243115",
-  "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them. https://t.co/HtT3We1ZCj https://t.co/kA71HFnQiu"
+  "id": "2135841878721589325",
+  "user": "sama",
+  "created_at": "2026-12-23T20:56:00.000Z",
+  "likes": 54066,
+  "url": "https://x.com/sama/status/2135841878721589325",
+  "text": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.\n\nTo be clear, OpenAI’s commitment to safety does not depend on whether or how governments regulate AI. On our own initiative, we have substantially slowed the rate of our capability improvement to focus on safety and security, and our perspective is that proceeding with increasingly intelligent models—at OpenAI and across the industry—depends primarily on confidence in their safety cases.\n\nThe American people and our industry as a whole would benefit from clear direction from the federal government as superintelligence comes into the world. In particular, shared safety standards would help guide decision-making and risk management at the frontier and provide greater predictability about how the ecosystem will operate. That is why we are proposing a federal agency with a dual mandate: protecting people from the serious harms AI could cause and ensuring that people everywhere have abundant access to the technology and its benefits.\n\nHere are our principles:\n\n1. Such an agency should focus exclusively on the handful of companies developing the most advanced AI systems, and only on systems reasonably capable of causing catastrophic harm.\n\n2. It should set common capability limits for the most powerful AI systems, with safety case requirements for advancing beyond them (this could include a general measure of model intelligence, a measurement of specific capabilities, confidence in the model’s alignment, and security of data centers). It should be able to inspect development at the companies it regulates, with appropriate safeguards to ensure objectivity, neutrality, and accountability of evaluators.\n\n3. Eventually, we believe this agency will have to place limits on how smart AI can be relative to people to ensure that people stay in control of the future (these limits can go up over time as human capability increases). We believe an agency is best because both the technology and the underlying science are evolving so rapidly that it will be hard to write durable guidelines in fixed legislation, but other legislative approaches could work.\n\n4. We firmly believe that a national framework is better than a state-by-state approach. In the absence of a federal framework to engage with and given the importance of this moment, we will continue to engage with California and other states to develop workable approaches that respect federal authority over key sectors of the U.S. economy and matters of national security.\n\n5. Eventually, this federal agency should lead the development of international standards to promote safety, security, and the broad benefits of superintelligence."
  },
  {
-  "id": "2133230996388827377",
-  "user": "sundarpichai",
-  "created_at": "2026-12-16T16:01:17.000Z",
-  "likes": 25621,
-  "url": "https://x.com/sundarpichai/status/2133230996388827377",
-  "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering https://t.co/DpMOXZnTLo"
+  "id": "2136610716605878511",
+  "user": "elonmusk",
+  "created_at": "2026-12-25T23:51:05.000Z",
+  "likes": 25515,
+  "url": "https://x.com/elonmusk/status/2136610716605878511",
+  "text": "SpaceX team has significantly improved power usage of training compute for each successive training run https://t.co/PmroP0i0O0"
  },
  {
-  "id": "2133960979360985268",
+  "id": "2135497794446372898",
+  "user": "claudeai",
+  "created_at": "2026-12-22T22:08:44.000Z",
+  "likes": 22839,
+  "url": "https://x.com/claudeai/status/2135497794446372898",
+  "text": "Claude 3D Builds is now in beta. Describe an object, try it out in a simulation, then print it or build it yourself. Here’s what people are already making:\n\nA winged unicorn toy. Push it along, and the gears make its legs trot and its wings flap. https://t.co/gtSOl9xmiN"
+ },
+ {
+  "id": "2135793003688288338",
   "user": "OpenAI",
-  "created_at": "2026-12-18T16:21:59.000Z",
-  "likes": 24911,
-  "url": "https://x.com/OpenAI/status/2133960979360985268",
-  "text": "A voice model that can listen, speak, and see—all at the same time. GPT-Live-1.2 brings: - Live video to talk about what you’re seeing - Better reasoning and instruction following - Screen sharing to show what’s happening on your phone - 15 new voices in ChatGPT and more https://t.co/gqC52aBDCs"
+  "created_at": "2026-12-23T17:41:47.000Z",
+  "likes": 19808,
+  "url": "https://x.com/OpenAI/status/2135793003688288338",
+  "text": "What you are about to see was created collaboratively between humans and GPT-Ada, one of our Voyager models.\n\nhttps://t.co/RJcWuzqyjP https://t.co/0SALyl93PJ"
  },
  {
-  "id": "2133656852638634030",
-  "user": "DarioAmodei",
-  "created_at": "2026-12-17T20:13:29.000Z",
-  "likes": 21264,
-  "url": "https://x.com/DarioAmodei/status/2133656852638634030",
-  "text": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. AI has made this pattern-spotting far easier—in fact, it has now reached a point where it is good enough at spotting patterns that it can arrive at genuinely good ideas for scientific research. Our life sciences team has been working with Claude agents to dig through DNA and other data, and they’ve uncovered tens of thousands of new ideas for scientists to explore. We’re sharing some of the most well-supported (and potentially impactful) ones today as Claude Conjectures. All of these ideas still need confirmation, usually by lab experiment. We’ve started testing a few of them in our own lab, but we want the scientific community to join us. So we’re providing up to $100 million in grants and Claude credits to support scientists to explore these conjectures independently. The Claude Conjectures project is itself an experiment. We don’t know for sure if this is the right way to work with the scientific community, and we’re very open to feedback on how we could do it in ways that would, ultimately, lead to better science. In my essay Machines of Loving Grace, I wrote about how some discoveries have had a disproportionate impact on scientific progress—for example, those that allow us to flexibly yet precisely intervene in biological systems, such as gene editing. Some of the conjectures we’re sharing today have the potential to be such techniques. One is a new family of RNA-guided enzymes that cut DNA (which our researchers have named FRIDGE)—after the Claude agents described it, our team experimentally validated it in just two weeks. We don’t yet know if this will be a useful tool, but this work shows that Claude can help us identify and characterize these systems quickly. Biology is, to me, the most obvious area where AI can have major benefits for humanity. It is already being applied to several stages of the research process (from helping write grant applications to operating lab machinery), but until now it has only made modest contributions to generating research ideas. These are early days, but we hope that reading Claude Conjectures will convince scientists that this has begun to change."
+  "id": "2135411818650534072",
+  "user": "MistralAI",
+  "created_at": "2026-12-22T16:27:06.000Z",
+  "likes": 19704,
+  "url": "https://x.com/MistralAI/status/2135411818650534072",
+  "text": "A handful of AI companies decide which scientists get frontier AI, and what they’re allowed to ask it. We believe this is highly unscientific and dangerous.\n\n🧪 Introducing Mistral Discovery, our new research team with one goal: build the AI that accelerates science, in the open, for researchers everywhere. The ambition of Bell Labs, the openness of CERN, for the AI era 🧵"
  },
  {
-  "id": "2133964274292982215",
-  "user": "OfficialLoganK",
-  "created_at": "2026-12-18T16:35:04.000Z",
-  "likes": 19637,
-  "url": "https://x.com/OfficialLoganK/status/2133964274292982215",
-  "text": "Introducing Gemini Helium, our new model for everyday tasks, punching way above its weight class, with the same cost as Gemini Hydrogen ($1.5 in, $7 out) , but much more intelligence and cheaper in real world use. Available in the API, AI Studio, Antigravity, Gemini App, etc! https://t.co/14TqG9rg9y"
+  "id": "2135893530501685493",
+  "user": "OpenAIDevs",
+  "created_at": "2026-12-24T00:21:15.000Z",
+  "likes": 18796,
+  "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+  "text": "We’ve improved sound generation in ChatGPT and Codex.\n\nGenerate and layer realistic audio effects, ambience, instrumental music, and speech in high-fidelity stereo for your games, videos, and worlds.\n\nHeadphones on 🔊 https://t.co/DJYlEApTG1"
  },
  {
-  "id": "2134671113447731499",
-  "user": "elonmusk",
-  "created_at": "2026-12-20T15:23:48.000Z",
-  "likes": 15097,
-  "url": "https://x.com/elonmusk/status/2134671113447731499",
-  "text": "“Training on your data” in the case of Grok @Bot actually just means being able to figure what to fix when Bot makes mistakes. It’s like Tesla FSD: We don’t need another million easy examples where the AI/SI gets everything right. What we need to improve Grok Bot are cases"
- },
- {
-  "id": "2132706969311973501",
-  "user": "KobeissiLetter",
-  "created_at": "2026-12-15T05:18:59.000Z",
-  "likes": 8832,
-  "url": "https://x.com/KobeissiLetter/status/2132706969311973501",
-  "text": "BREAKING: Nvidia, $NVDA, has given Amazon, $AMZN, up to 364 days to pay for tens of billions of Dollars worth of AI chips, per FT. In a separate deal, Nvidia has given Meta, $META, 90 days to pay for its AI chips. Both agreements allow Nvidia to recognize revenue in 2026 despite not yet receiving payment. As a result, Nvidia's accounts receivable more than doubled between the end of January and October. The company's average payment collection period rose from 51 to 64 days."
+  "id": "2135407515081064800",
+  "user": "claudeai",
+  "created_at": "2026-12-22T16:10:00.000Z",
+  "likes": 13344,
+  "url": "https://x.com/claudeai/status/2135407515081064800",
+  "text": "You can now save logins for the sites you use with Claude.\n\nWhen a task needs one, Claude can sign in and keep going. By default, you approve each sign-in.\n\nRolling out in beta on Pro, Max, and Ultra plans in the US. Works on Mac and iOS, in Claude and Claude Duet. https://t.co/IsNd93kNpi"
  }
 ]

@@ -14,82 +14,90 @@ def load_nz(name):
 POSTS = {**load("ai.json"), **load("macro.json"), **load("pettis.json")}
 
 AI_SUM = (
-    'A busy release week for the frontier labs alongside fresh signs of vendor financing in the AI build-out. '
-    'Elon Musk had the most-liked AI post (about 40,500 likes), announcing Grok 4.8 (1.7T) next week and Grok 4.9 '
-    '(1.8T, looped) in three to four weeks. Anthropic launched “Claude Conjectures”, releasing hundreds of '
-    'AI-generated molecular-biology hypotheses with up to $100 million in grants for scientists to test them. '
-    'Google shipped two models: Gemini Titanium for cyber defence and Gemini Helium for high-volume everyday work '
-    'at $1.50/$7 per million tokens. OpenAI rolled out GPT-Live-1.2, a multimodal voice model with live video and '
-    'screen sharing. On the financing side, the FT reported Nvidia gave Amazon up to 364 days to pay for tens of '
-    'billions of dollars of AI chips (and Meta 90 days), allowing 2026 revenue recognition ahead of cash collection.'
+    'A holiday week in which the biggest AI posts were about capability and who should govern it. '
+    'Elon Musk had the most-liked AI post (about 61,300 likes), saying xAI chose the 1.8T looped model for Grok 4.8 '
+    'because it “far outperformed” the 1.7T unlooped one, with at least a beta due shortly after Christmas and a '
+    '3.6T looped model about 20 days from finishing training. Sam Altman (about 54,100 likes) called this “an urgent '
+    'moment for AI”, said models are now smarter than people in some important ways, and proposed a US federal agency '
+    'to set shared safety standards and capability limits for the most advanced systems. Musk also said the SpaceX '
+    'team has improved the power usage of training compute with each successive run. Product launches continued: '
+    'Anthropic opened Claude 3D Builds in beta and let Claude save site logins for approved sign-ins, OpenAI showed '
+    'work made with GPT-Ada (a Voyager model) and improved sound generation in ChatGPT and Codex, and Mistral launched '
+    'Mistral Discovery, an open research team for AI in science.'
 )
 MAC_SUM = (
-    'Global monetary tightening widened and bond yields diverged sharply. The European Central Bank raised rates '
-    '25bp to 2.75%—its third hike of 2026—and pushed its return to 2% inflation out to 2029, while the Bank of '
-    'Japan raised its overnight call rate to 1.50% in a 7–2 vote on higher inflation. In the US, the 10-year '
-    'Treasury yield climbed to 4.98% (interest.co.nz, 19 Dec) and November import prices jumped 0.8% on the month '
-    'and 9.7% on the year (BLS), while the New York Fed president warned surging AI investment is adding to '
-    'inflation. Bill Ackman drew the most-liked macro post (about 3,300 likes), warning the Fed’s tightening risks '
-    'recession and urging it to accept 3% inflation. Canada was the outlier, with November CPI slowing to 2.4%. '
-    'Meanwhile China’s 10-year yield fell to a record low of 1.48%, and Brad Setser highlighted both China’s '
-    'projected 31 million units of idle auto capacity and the puzzle of Asia’s massive surplus not showing up in '
-    'visible US Treasury buying. No new US trade month is out yet; October remains the latest (box below).'
+    'A thin holiday week for data, dominated by politics, household strain and sovereign debt. The most-liked macro '
+    'post (about 13,100 likes) listed Argentina and France as the countries currently in recession, after Argentina’s '
+    'economy entered one. President Trump said the Fed is a bigger “problem” than China (about 6,600 likes), while '
+    'Treasury Secretary Scott Bessent said the US and China extended their trade truce by six months to 10 July 2027, '
+    'keeping higher US tariffs and Chinese rare-earth measures suspended. US households looked squeezed: Gallup’s '
+    'inflation-adjusted average planned Christmas gift budget fell to $1,011 from about $1,700 in 1999, US electricity '
+    'rates are up 43% since 2020, and a Johns Hopkins economist said this may be the most expensive December in at '
+    'least 20 years, blaming the Iran war and tariffs. The richest 0.1% of US households hold 15.1% of all wealth, the '
+    'highest since 1989, and France’s public debt hit a record €3.63 trillion (119.6% of GDP). JPMorgan’s David Kelly '
+    'warned that US business investment at 15% of GDP, a level topped only in 1981–82, has often preceded recessions. '
+    'No new US trade month is out yet; October remains the latest (box below).'
 )
 PETTIS_SUM = (
-    'In a 20 December Substack essay, Pettis argued that Goldman Sachs dropping its rule of thumb that 1% faster '
-    'Chinese growth lifts rest-of-world output by 0.2% reflects economists finally recognising that excess-production '
-    'surpluses crowd out foreign producers rather than lifting global demand. Across his week’s posts, he traced '
-    'the domestic strains behind that surplus: Bloomberg and Caixin reports of strong supply meeting weak demand, '
-    'falling November fiscal revenues and six-year-low budget execution, and local governments struggling to pay '
-    'salaries or rescue state firms. Replying to Pierre Yared, he explained why Beijing resists renminbi '
-    'appreciation—thin-margin manufacturers rely on cheap credit and an undervalued currency, and policymakers '
-    'misread the Plaza Accord as causing Japan’s lost decades. He concluded that using debt to chase unrealistic '
-    'GDP growth targets is pushing China toward real debt-capacity limits, and that trade policy should aim to '
-    'maximise long-run productivity growth rather than short-term consumption.'
+    'Pettis published no new long-form essay this week (his latest Substack, on 20 December, argued that economists '
+    'increasingly see China’s surpluses as crowding out foreign producers), but his posts kept returning to who pays '
+    'for China’s growth model. His most-liked post (409 likes) noted that China is set to collect record individual '
+    'income taxes of about Rmb2tn, roughly 1.4% of GDP, by targeting unpaid taxes of the rich. He pointed to Japan’s '
+    'public capital stock at 118% of GDP, much of it bubble-era “white elephant” infrastructure, as the classic case of '
+    'investment that does not earn its cost, and to village and township bank closures nearing the total of the past '
+    'four years, which he reads as consolidation rather than a clean-up. He was sceptical that Beijing will bear the '
+    'cost of regulating solar and lithium-battery capacity, or that promised 2027 fiscal support will finally lift '
+    'domestic demand, and he cited a Party School economist arguing that more production will not fix a distribution '
+    'tilted towards investment and the state over family incomes. On the US, he noted record 2026 buybacks funded by '
+    'AI-investment proceeds while challenging the idea that the US deficit reflects a need to import capital. Notably '
+    'for the capital-goods question, he observed that Thailand’s record trade deficit looked driven by capital-goods '
+    'imports (up 93% on a year earlier) and raw materials.'
 )
 PETTIS_PUSHBACK = (
-    'Pettis’s balance-sheet diagnosis fits this week’s bond-market divergence: China’s record-low 1.48% 10-year '
-    'yield against 4.98% in the US and 2.68% in Japan is a clear price signal of excess saving trapped behind '
-    'state-directed credit and rigid growth targets. A market-oriented reader can accept that diagnosis while '
-    'resisting Western tariffs or industrial policy as the cure, which risk creating new rent-seeking and taxing '
-    'households at home. The cleaner fix is removing the state distortions—scrapping political GDP targets, '
-    'enforcing hard budget constraints on loss-making capacity, and letting the currency float. On the US side, '
-    'capital-goods deficits (47.0% of goods imports in October) still differ from debt-funded consumer deficits: '
-    'even with NY Fed inflation warnings and Nvidia’s 364-day vendor financing showing real return-on-investment '
-    'risk, a developed economy absorbing high-return technology looks closer to the productive foreign-capital '
-    'absorption Pettis allows for developing economies—provided markets, not governments, enforce the payoff.'
+    'Pettis’s lens fits much of this week: record French debt (119.6% of GDP), wealth concentrated in the top 0.1% of '
+    'US households (15.1%), and squeezed US holiday budgets all point to debt and distribution rather than trade '
+    'balances alone. But his preferred remedies lean on the state redistributing income. A market-oriented reader would '
+    'note that China’s pathologies he describes—local-government rescues, soft budget constraints and capacity '
+    'built to meet political targets—are themselves state-created, so the cleaner fix is hard budget constraints, '
+    'market pricing of credit and a floating currency rather than new controls. On investment, capital-goods deficits '
+    'differ from debt-funded consumer deficits: October’s US capital-goods share of goods imports was 47.0%, against '
+    '16.8% for consumer goods, and Pettis’s own note that Thailand’s record deficit was driven by capital-goods imports '
+    'shows the distinction matters. A developed economy absorbing high-return technology can resemble a developing '
+    'one absorbing foreign capital productively, as a gradient—though JPMorgan’s warning that investment booms often '
+    'precede recessions, and record buybacks, are reminders that the payoff is not guaranteed and that returns may '
+    'flow to shareholders rather than wages.'
 )
 AI = [
-    ('2133743338071212488', 'Elon Musk: Grok 4.8 (1.7T) releases next week as a major step up over 4.7, followed in three to four weeks by Grok 4.9 (1.8T, looped with improved data). Most-liked AI post of the week.'),
-    ('2133613460378243115', 'Anthropic launched “Claude Conjectures”, sharing the first several hundred of tens of thousands of AI-generated molecular-biology hypotheses alongside up to $100 million in grants for scientists to test them.'),
-    ('2133230996388827377', 'Sundar Pichai introduced Gemini Titanium, Google’s frontier cybersecurity model built for vulnerability discovery, patching, penetration testing and reverse engineering.'),
-    ('2133960979360985268', 'OpenAI released GPT-Live-1.2, a voice model that listens, speaks and sees simultaneously, adding live video, screen sharing and 15 new ChatGPT voices.'),
-    ('2133656852638634030', 'Dario Amodei on Claude Conjectures: AI has reached the point where it can spot patterns across the vast biological datasets scientists have already collected.'),
-    ('2133964274292982215', 'Logan Kilpatrick unveiled Gemini Helium for everyday high-volume tasks at the same API price as Gemini Hydrogen ($1.50/M input, $7/M output) with higher intelligence.'),
-    ('2134671113447731499', 'Elon Musk explained that “training on your data” for Grok Bot works like Tesla FSD: focusing on failure cases to fix mistakes rather than needing millions of easy examples.'),
-    ('2132706969311973501', 'The Kobeissi Letter (citing FT): Nvidia gave Amazon up to 364 days to pay for tens of billions of dollars of AI chips (and Meta 90 days), allowing 2026 revenue recognition before cash arrives.'),
+    ('2136222634945790377', 'Elon Musk: xAI chose the 1.8T looped model for Grok 4.8 because it “far outperformed” the 1.7T unlooped model; it is in RL, with at least a beta shortly after Christmas, while a 3.6T looped model is about 20 days from finishing training. Most-liked AI post of the week.'),
+    ('2135841878721589325', 'Sam Altman: “an urgent moment for AI”—models are now smarter than people in some important ways—and OpenAI proposes a US federal agency to set shared safety standards and capability limits for the most advanced systems while ensuring broad access.'),
+    ('2136610716605878511', 'Elon Musk: the SpaceX team has significantly improved the power usage of training compute with each successive training run.'),
+    ('2135497794446372898', 'Anthropic opened Claude 3D Builds in beta: describe an object, test it in a simulation, then print or build it.'),
+    ('2135793003688288338', 'OpenAI showcased work created collaboratively by humans and GPT-Ada, one of its Voyager models.'),
+    ('2135411818650534072', 'Mistral launched Mistral Discovery, an open research team to build AI that accelerates science, criticising how a handful of AI companies decide which scientists get frontier AI.'),
+    ('2135893530501685493', 'OpenAI improved sound generation in ChatGPT and Codex, producing layered audio effects, ambience, music and speech in stereo.'),
+    ('2135407515081064800', 'Anthropic: Claude can now save logins for sites users approve, signing in to continue tasks; rolling out in beta on Pro, Max and Ultra plans in the US.'),
 ]
 MAC = [
-    ('2134363388558102919', 'Unusual Whales: Bill Ackman warned “the market believes the Fed has made a policy mistake that will tip the U.S. economy into a recession” and urged the Fed to accept 3% inflation. Most-liked macro post.'),
-    ('2133555829475348788', 'The Kobeissi Letter: the ECB raised rates 25bp to 2.75%—its third hike of 2026—and now expects 3.1% inflation in 2026 and 2027, with 2% not reached until 2029.'),
-    ('2134009054074655218', 'Brad Setser: Chinese automakers will have capacity for 60.5 million light vehicles next year against 29.3 million produced—about 31 million units of idle capacity, more than Europe’s entire car-plant base.'),
-    ('2132468892341600528', 'Walter Bloomberg (Reuters): Canada’s November CPI slowed sharply to 2.4% YoY from 3.1% (core 1.9%), below all major forecasts.'),
-    ('2133979606419972300', 'The Kobeissi Letter: China’s 10-year bond yield hit a record low of 1.48% (-40bp in 2026), while Japan’s rose to 2.68% (+30bp) and the US 10-year surged to 4.97% (+62bp).'),
-    ('2133566536615166226', 'Peter Schiff: US November import prices jumped 0.8% on the month and 9.7% on the year, fuelling doubts that projected 2027 Fed hikes will return CPI (3.7%) to 2%.'),
-    ('2134377685421891595', 'Brad Setser: Asia is running a massive current-account surplus (China plus chips), yet there is no visible corresponding flow into US bonds—a major break from past cycles.'),
-    ('2133757574352605620', 'Zerohedge: the Bank of Japan raised its overnight call rate to 1.50% in a 7–2 vote while still describing financial conditions as accommodative.'),
+    ('2135847144712179943', 'The Spectator Index: Argentina and France are the countries currently in recession. Most-liked macro post of the week.'),
+    ('2135882884821192821', 'The Kobeissi Letter: President Trump says the Fed is a bigger “problem” than China.'),
+    ('2136124624614121521', 'Unusual Whales (Gallup): after inflation, the average planned Christmas gift budget has fallen from about $1,700 in 1999 to $1,011 this year.'),
+    ('2136507513885327457', 'Unusual Whales: US electricity rates have risen 43% since 2020 (Fortune); residential prices are up 10.9% from 2024 to 2026 (EIA).'),
+    ('2136104105152299404', 'Unusual Whales (WSJ): the richest 0.1% of US households, about 137,000 families, hold 15.1% of all wealth, the highest since Fed data began in 1989.'),
+    ('2136773121927680271', 'The Spectator Index: France’s public debt rose to a record €3.63 trillion, 119.6% of GDP, the biggest share since 1946.'),
+    ('2136598110847799517', 'Unusual Whales: a Johns Hopkins economist says Americans may be living through the most expensive December in at least 20 years, blaming the Iran war and tariffs for higher fuel, airfare and grocery prices.'),
+    ('2136098821100724421', 'Unusual Whales: JPMorgan’s David Kelly warns 11 of the last 12 US recessions were preceded by or coincided with a spike in business investment, which just hit 15% of GDP, topped only in 1981–82.'),
+    ('2135847975675171054', 'Walter Bloomberg: the US and China extended their trade truce to 10 July 2027, keeping higher US tariffs and Chinese rare-earth measures suspended, according to Treasury Secretary Scott Bessent.'),
 ]
 PETTIS = [
-    ('2134598549312868412', 'Pettis (and his 20 Dec Substack): Goldman Sachs dropping its rule of thumb that Chinese growth lifts output elsewhere reflects economists finally recognising that excess-production surpluses crowd out foreign producers.'),
-    ('2134518070349873582', 'Bloomberg via Pettis: China’s protracted property slump continues to stifle consumption and price wars have eroded profitability, dashing earlier optimism.'),
-    ('2134173240369217653', 'Bloomberg via Pettis: local governments have less room to rescue state firms as regional officials struggle to pay salaries and settle arrears.'),
-    ('2133427076892090502', 'Reply to Pierre Yared: Beijing resists substantial renminbi appreciation because policymakers misread the Plaza Accord and thin-margin exporters depend on cheap credit and an undervalued currency.'),
-    ('2134529940351820038', '“The only sustainable way to boost consumption is to boost the value of goods and services produced by those consumers who are also producers... Trade policy should be about maximizing productivity growth over the longer term.”'),
-    ('2133776450281144589', 'Caixin via Pettis: China’s core problem is “strong supply and weak demand”—advanced manufacturing is growing fast, but remains too small to offset property, infrastructure and consumer weakness.'),
-    ('2134184753310146908', 'Caixin via Pettis: China’s fiscal revenue fell in November and 11-month budget spending hit a six-year low share of target—clashing with the need to lift the household income share.'),
-    ('2134173242755609071', 'With rising debt funding low-return projects to meet political GDP targets, China is approaching real debt-capacity limits; unrealistic growth targets keep debt out of control.'),
+    ('2136712125481406744', 'FT via Pettis: China is set to collect record individual income taxes of about Rmb2tn this year (roughly 1.4% of GDP) after targeting the rich for unpaid taxes. Most-liked Pettis post of the week.'),
+    ('2137063604742459416', 'FT via Pettis: Japan’s public capital stock is valued at 118% of GDP, the highest in the world, with many bubble-era projects seen even at the time as wasteful—his benchmark for investment that fails to earn its cost.'),
+    ('2136778240903856566', 'Pettis: China’s reform era ended in the early 2010s, and the “postreform era” under Xi Jinping carries pathologies including overcapacity.'),
+    ('2137070674283995235', 'Bloomberg via Pettis: China plans to regulate solar and lithium-battery capacity next year to tackle “disorderly” competition; Pettis asks whether Beijing is willing to bear the costs this time.'),
+    ('2137067880659427798', 'FT via Pettis: US companies bought back shares at a record pace in 2026, with chipmakers and engineering firms pouring AI-investment proceeds into their own stock; he pushes back on the claim that the US deficit reflects a need for foreign capital.'),
+    ('2136704024917475634', 'Yicai via Pettis: closures of Chinese village and township banks this year nearly match the past four years combined; he reads it as consolidation rather than a conventional clean-up.'),
+    ('2136707857454383170', 'Caixin via Pettis: China plans more fiscal spending in 2027 to stimulate domestic demand; Pettis notes similar promises recur while domestic demand stays weak.'),
+    ('2136321509543313900', 'Pettis: Thailand’s trade deficit hit an all-time high for a second straight month, apparently driven by capital-goods imports (up 93% year on year in November) and raw materials (up 65.5%)—a deficit of a different kind from one funding consumption.'),
 ]
-
 def fmt(n):
     return f"{n/1e6:.1f}M" if n >= 1e6 else f"{n/1e3:.1f}K" if n >= 1e3 else str(n)
 
@@ -192,7 +200,7 @@ rows = [
         "label": "Work-visa approvals",
         "value": "14,205",
         "asof": "November 2026",
-        "note": "New this week in the official Immigration NZ statistics pack: down from 19,845 in October and 20,197 in September. Approvals in the first five months of 2026/27 (Jul–Nov) total 88,039.",
+        "note": "No new release this week. Down from 19,845 in October and 20,197 in September. Approvals in the first five months of 2026/27 (Jul–Nov) total 88,039.",
         "source": "Immigration NZ, Work applications decided",
         "url": "https://www.immigration.govt.nz/about-us/research-and-statistics/statistics/",
         "date": "10 Dec 2026",
@@ -201,14 +209,14 @@ rows = [
 ]
 
 US_TAKE = (
-    'No newer month is out yet; October remains the latest full release. Capital goods were 47.0% of goods imports, '
-    'up from 37.1% a year earlier and about 27% in early 2025, while consumer goods fell to 16.8% from 20.5%. '
-    'Capital-goods imports were 81% higher than a year earlier, so the deficit is increasingly investment-driven, a '
-    'gradient towards a US that absorbs high tech the way a developing economy absorbs foreign investment. '
-    'Counter-risks: whether the AI investment pays off (this week’s FT report of Nvidia giving Amazon up to 364 days '
-    'to pay for chips highlights financing strain), and whether low domestic saving and a large fiscal deficit mean '
-    'foreign capital is still indirectly funding consumption. November advance goods figures are due late December '
-    '(US) and the full November FT-900 on 7 January (8 January NZT).'
+    'No newer month is out yet: the Census advance goods indicators for November are scheduled for 28 December (US), '
+    '29 December NZT, and the full November FT-900 on 7 January (8 January NZT). October remains the latest full release. '
+    'Capital goods were 47.0% of goods imports, up from 37.1% a year earlier, while consumer goods fell to 16.8% from '
+    '20.5%, so the deficit is increasingly investment-driven—a gradient towards a US that absorbs high tech the way a '
+    'developing economy absorbs foreign investment. Counter-risks: whether the AI investment pays off (this week '
+    'JPMorgan’s David Kelly noted business investment at 15% of GDP has often preceded recessions, and Pettis '
+    'highlighted record buybacks funded by AI-investment proceeds), and whether low household saving and large fiscal '
+    'deficits mean foreign capital is still indirectly funding consumption.'
 )
 
 us = json.loads((D / "data" / "us_enduse.json").read_text())
@@ -230,13 +238,13 @@ us_html = f"""
 
 nz_html = """
 <h2>New Zealand</h2>
-<div class="nut"><strong>Week in a nutshell.</strong> A heavy week of official NZ releases. The annual current-account deficit widened to $17.1 billion (3.7% of GDP) in the year to September, November’s monthly goods deficit was $1.3 billion as imports jumped 22%, and dairy prices fell 3.0% at the 15 December GDT auction. September-quarter GDP rose 0.3%, but real GDP per capita barely moved (+0.1%). House prices fell 3.4% on the year in November as sales slumped 19.2%, while the kiwi ended the week at 53.6 US cents after hitting a fresh 17-year low.</div>
+<div class="nut"><strong>Week in a nutshell.</strong> A quiet Christmas week with no new major Stats NZ releases since the 21 December update. The annual current-account deficit widened to $17.1 billion (3.7% of GDP) in the year to September, November’s monthly goods deficit was $1.3 billion as imports jumped 22%, and dairy prices fell 3.0% at the 15 December GDT auction. September-quarter GDP rose 0.3%, but real GDP per capita barely moved (+0.1%). House prices fell 3.4% on the year in November as sales slumped 19.2%, while the kiwi was at 53.9 US cents on 23 December after hitting a fresh 17-year low the previous week.</div>
 <div class="prose">
 <p>Trade and current account: Stats NZ’s September-quarter balance of payments put the seasonally adjusted quarterly current-account deficit at $4.5 billion and widened the annual deficit to $17.1 billion, or 3.7% of GDP, up from $13.6 billion (3.1% of GDP) a year earlier and 3.2% in the year to June (<a href="https://www.stats.govt.nz/information-releases/balance-of-payments-and-international-investment-position-september-2026-quarter/">Stats NZ, Balance of payments: September 2026 quarter</a>, 16 Dec 2026). The primary income deficit widened to $2.6 billion, services swung from surplus to a $167 million deficit, and New Zealand’s net international liability position widened to $180.0 billion. In goods trade, November exports rose 8.4% on a year earlier to $7.4 billion (dairy up 5.8% to $2.4 billion; China up 15%), but imports jumped 22% to $8.7 billion, leaving a monthly goods deficit of $1.3 billion (<a href="https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-november-2026/">Stats NZ, Overseas merchandise trade: November 2026</a>, 18 Dec 2026; latest verified annual goods deficit was $7.5 billion to October).</p>
-<p>The New Zealand dollar hit a fresh 17-year low during the week (<a href="https://www.interest.co.nz/currencies">interest.co.nz</a>, 18 Dec 2026) and ended the week at 53.6 US cents as global yields climbed—with the US 10-year Treasury reaching 4.98% alongside rate hikes from the ECB and Bank of Japan (<a href="https://www.interest.co.nz/economy">interest.co.nz</a>, 19 Dec 2026). The RBNZ’s November average rate was US$0.5538, down from US$0.5632 in October (<a href="https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/exchange-rates-and-the-trade-weighted-index">RBNZ B1</a>). For households, a 53.6-cent kiwi lifts the cost of the roughly 24% of consumption that is imported goods; goods import prices were already 15.6% higher in the September quarter than a year earlier (<a href="https://www.rbnz.govt.nz/statistics/series/economic-indicators/overseas-trade">RBNZ M8, from Stats NZ</a>, 2 Dec 2026), and oil logged back-to-back gains before holding late in the week.</p>
+<p>The New Zealand dollar hit a fresh 17-year low in the week to 19 December (<a href="https://www.interest.co.nz/currencies">interest.co.nz</a>, 18 Dec 2026) and ended the week at 53.6 US cents as global yields climbed—with the US 10-year Treasury reaching 4.98% alongside rate hikes from the ECB and Bank of Japan (<a href="https://www.interest.co.nz/economy">interest.co.nz</a>, 19 Dec 2026). The latest daily reading in the site’s RBNZ data is US$0.5389 on 23 December, with the trade-weighted index at 62.7 (<a href="https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/exchange-rates-and-the-trade-weighted-index">RBNZ B1</a>); the November average was US$0.5538, down from US$0.5632 in October. For households, a kiwi near 53.9 US cents lifts the cost of the roughly 24% of consumption that is imported goods; goods import prices were already 15.6% higher in the September quarter than a year earlier (<a href="https://www.rbnz.govt.nz/statistics/series/economic-indicators/overseas-trade">RBNZ M8, from Stats NZ</a>, 2 Dec 2026).</p>
 <p>Terms of trade: no new quarterly index since the September quarter’s 6.9% annual drop (<a href="https://www.stats.govt.nz/information-releases/international-trade-september-2026-quarter/">Stats NZ</a>, 2 Dec 2026), but dairy weakened again. The Global Dairy Trade Price Index fell 3.0% at Trading Event 418 to an average winning price of US$3,902/MT (Oceania prices down 3.1%, led lower by skim and whole milk powder), following a 3.6% drop at Event 417 (<a href="https://www.globaldairytrade.info/blog/behind-the-market-gdt-trading-event-418">GDT, Trading Event 418</a>, 16 Dec 2026). ANZ’s world commodity price index was last updated for November (+2.0% world, +3.8% NZD, 4 Dec 2026). In Pettis’s framework, the weak kiwi acts as a quiet transfer from importing households to exporters.</p>
 <p>Productivity: real GDP rose 0.3% in the September 2026 quarter (following a revised 0.0% in June, down from 0.2%) and 1.7% over the year, but real GDP per capita rose only 0.1% in the quarter (<a href="https://www.stats.govt.nz/information-releases/gross-domestic-product-september-2026-quarter/">Stats NZ, GDP: September 2026 quarter</a>, 17 Dec 2026). Output per person remains close to the June-quarter level of $13,410 (2009/10 prices), well below the September 2022 peak of $13,718. Real gross national disposable income per capita rose 0.8%, and real household consumption rose 1.1% on the expenditure measure (+0.6% overall). On the income side, nominal GDP rose 1.3%, with gross operating surplus (+1.8%) growing twice as fast as compensation of employees (+0.9%)—a tilt towards profits over labour income.</p>
-<p>Mortgages and housing: the OCR stands at 3.00% after the RBNZ’s 9 December 25bp hike, with the next decision on 10 February 2027 (<a href="https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statements/2026/dec-12-09/monetary-policy-statement-december-2026">RBNZ MPS</a>, 9 Dec 2026). Main-bank floating rate rises (ANZ 6.54%, BNZ 6.59%, Kiwibank 6.50%, Westpac 6.64%) are taking effect for existing borrowers between 17 and 29 December (<a href="https://www.interest.co.nz/personal-finance/140832/ocr-hike-brings-quick-response-one-main-bank-which-raises-its-floating">interest.co.nz</a>, 9 Dec 2026), while about 90% of home lending is fixed; carded one-year fixed rates averaged 5.48% at end-November (<a href="https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/new-residential-mortgage-standard-interest-rates">RBNZ B20</a>, 7 Dec 2026), though US 10-year yields near 5% keep upward pressure on wholesale refixing costs. Housing itself softened further: REINZ reported the national median house price fell 3.4% on a year earlier to $775,000 in November, while sales slumped 19.2% to 6,173—the eighth-lowest November in 35 years (<a href="https://www.scoop.co.nz/stories/BU2612/S00174.htm">REINZ via Scoop</a>, 15 Dec 2026). Housing lending was $406.2 billion in October (+5.2% YoY, <a href="https://www.rbnz.govt.nz/statistics/series/lending-and-monetary/registered-banks-and-non-bank-lending-institutions-sector-lending">RBNZ C5</a>, 30 Nov 2026).</p>
+<p>Mortgages and housing: the OCR stands at 3.00% after the RBNZ’s 9 December 25bp hike, with the next decision on 10 February 2027 (<a href="https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statements/2026/dec-12-09/monetary-policy-statement-december-2026">RBNZ MPS</a>, 9 Dec 2026). Main-bank floating rate rises (ANZ 6.54%, BNZ 6.59%, Kiwibank 6.50%, Westpac 6.64%) are taking effect for existing borrowers between 17 and 29 December (<a href="https://www.interest.co.nz/personal-finance/140832/ocr-hike-brings-quick-response-one-main-bank-which-raises-its-floating">interest.co.nz</a>, 9 Dec 2026), while about 90% of home lending is fixed; carded one-year fixed rates averaged 5.48% at end-November (<a href="https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/new-residential-mortgage-standard-interest-rates">RBNZ B20</a>, 7 Dec 2026), though US 10-year yields near 5% keep upward pressure on wholesale refixing costs. Housing itself softened further: REINZ reported the national median house price fell 3.4% on a year earlier to $775,000 in November, while sales slumped 19.2% to 6,173—the eighth-lowest November in 35 years (<a href="https://www.scoop.co.nz/stories/BU2612/S00174.htm">REINZ via Scoop</a>, 15 Dec 2026). Housing lending rose to $407.8 billion in November, up 5.0% on a year earlier (<a href="https://www.rbnz.govt.nz/statistics/series/lending-and-monetary/registered-banks-and-non-bank-lending-institutions-sector-lending">RBNZ C5</a>, 23 Dec 2026).</p>
 </div>
 """
 
@@ -252,22 +260,20 @@ for r in rows:
     )
 
 thesis = (
-    'This week brought mixed evidence. Official Immigration NZ figures show work-visa approvals fell to 14,205 in '
-    'November from 19,845 in October, and REINZ reported median house prices down 3.4% on the year ($775,000) with '
-    'sales down 19.2%. Yet the annual current-account deficit still widened to 3.7% of GDP ($17.1 billion) in the '
-    'September quarter and November’s goods deficit was $1.3 billion as imports jumped 22%. That challenges the '
-    'housing-debt channel right now: higher import costs, a $2.6 billion quarterly primary-income outflow and weaker '
-    'dairy prices (GDT −3.0%) are widening the external deficit without a migration-driven housing boom. On the '
-    'labour and productivity side, real GDP per capita barely moved (+0.1% in Q3) while unemployment sits at 5.7% '
-    '(174,000 people), real wages are falling (−0.82pp), and employee compensation (+0.9%) grew half as fast as '
-    'profits (+1.8%)—consistent with weak domestic wage pressure, though a sustained drop in visa approvals would '
-    'ease migrant-hiring competition. The kiwi’s slide to 53.6 US cents remains driven by global yields rather than '
-    'migration. Overall, this week doesn’t change the thesis.'
+    'No new migration, labour-market or wage data came out in this quiet Christmas week, so the latest readings stand: '
+    'annual net migration of +22,501 in the year to October (provisional), unemployment at 5.7% (174,000 people) in the '
+    'September quarter, and real average hourly earnings down 0.82pp against CPI. November work-visa approvals fell to '
+    '14,205 from 19,845 in October, which fits the slowing-migration part of the thesis, but annual net migration was '
+    'still rising through October. The one fresh figure, RBNZ housing lending, rose to $407.8 billion in November '
+    '(+5.0% on a year earlier), so mortgage debt is still growing even as REINZ reported November median house prices '
+    'down 3.4% on the year. With the annual current-account deficit at 3.7% of GDP and the kiwi near 53.9 US cents, '
+    'driven more by global yields than by migration, this week’s evidence is thin and mixed. Overall, this week doesn’t '
+    'change the thesis.'
 )
 
 tracker_html = f"""
 <h2>NZ labour &amp; migration tracker</h2>
-<div class="nut"><strong>Thesis check: doesn’t change it (mixed signals: wider 3.7%-of-GDP current-account deficit despite falling house prices and lower November visa approvals; flat GDP per capita).</strong> {html.escape(thesis)}</div>
+<div class="nut"><strong>Thesis check: doesn’t change it (no new migration or labour data this week; November housing lending still up 5.0% on the year).</strong> {html.escape(thesis)}</div>
 <table class="tracker">
 <thead><tr><th>Indicator</th><th>Latest</th><th>Trend</th><th>Source</th></tr></thead>
 <tbody>
