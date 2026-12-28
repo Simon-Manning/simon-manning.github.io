@@ -207,12 +207,12 @@ const CHARTS=[
  ['c_gpc','Real GDP per head (quarterly, chain-volume NZ$)','NZ$',['gdp_per_capita'],M=>{const s=D.gdp_per_capita.series['Real GDP per capita'],o=[ds('Real GDP per head',xy(s),C.g),ds('Scenario',pl(s,M,r=>r.gpc),C.g,1)],p=prevDs('c_gpc','rgba(46,139,87,.32)');if(p)o.push(p);return o}],
  ['c_ca','Current account balance (% of GDP)','% GDP',['current_account'],M=>{const s=D.current_account.series['Current account % GDP'],o=[ds('Current account',xy(s),C.k),ds('Scenario',pr(s,M,r=>r.ca),C.k,1)],p=prevDs('c_ca','rgba(17,17,17,.28)');if(p)o.push(p);return o}],
  ['c_un','Unemployment rate (%)','%',['unemployment'],M=>{const s=D.unemployment.series['Unemployment rate'],o=[ds('Unemployment',xy(s),C.r),ds('Scenario',pr(s,M,r=>r.u),C.r,1)],p=prevDs('c_un','rgba(192,57,43,.32)');if(p)o.push(p);return o}],
+ ['c_rw','Real wage growth (annual %)','%',['wages'],M=>{const r=D.wages.series['Real wage growth (QES - CPI)'],o=[ds('Real wage growth',xy(r),C.k),ds('Scenario',pr(r,M,q=>q.rw),C.k,1)],p=prevDs('c_rw','rgba(17,17,17,.28)');if(p)o.push(p);return o}],
  ['c_sec','Sector balances: net lending, % of GDP (year ended); they sum to the current account','% GDP',['sector_accounts','current_account'],M=>{const S=D.sector_accounts.series,dis=S['statistical discrepancy (% GDP)'],h=S['households net lending (% GDP)'],gv=S['government net lending (% GDP)'],bz=S['business net lending (% GDP)'].map((p,i)=>[p[0],p[1]-dis[i][1]]),ca=D.current_account.series['Current account % GDP'].filter(p=>p[0]>='2017-03');
   const o=[ds('Households',xy(h),C.b),ds('Business (incl. statistical discrepancy)',xy(bz),C.o),ds('Government',xy(gv),C.r),ds('Current account',xy(ca),C.k,0,{borderWidth:1.2})];
   if(M[0]&&M[0].Bh!=null)o.push(ds('Households scenario',pr(h,M,r=>r.Bh),C.b,1),ds('Business scenario',pr(bz,M,r=>r.Bb),C.o,1),ds('Government scenario',pr(gv,M,r=>r.Bg),C.r,1));
   const ph=prevDs('c_sec_h','rgba(47,111,181,.32)'),pb=prevDs('c_sec_b','rgba(217,140,31,.32)',{skipLegend:true}),pg=prevDs('c_sec_g','rgba(192,57,43,.32)',{skipLegend:true});
-  if(ph)o.push(ph);if(pb)o.push(pb);if(pg)o.push(pg);return o},null,'wide'],
- ['c_rw','Real wage growth (annual %)','%',['wages'],M=>{const r=D.wages.series['Real wage growth (QES - CPI)'],o=[ds('Real wage growth',xy(r),C.k),ds('Scenario',pr(r,M,q=>q.rw),C.k,1)],p=prevDs('c_rw','rgba(17,17,17,.28)');if(p)o.push(p);return o},null,'wide']];
+  if(ph)o.push(ph);if(pb)o.push(pb);if(pg)o.push(pg);return o},null,'full']];
 // ---------- Annual history (June years) ----------
 function hist(){const J=(s,y)=>at(s,y+'-06');const dh=debtHist();const out=[];
  for(let y=2016;y<=2026;y++){const d=J(dh,y),d0=J(dh,y-1),u=J(D.unemployment.series['Unemployment rate'],y),u0=J(D.unemployment.series['Unemployment rate'],y-1);
@@ -313,35 +313,13 @@ function sources(){const ul=document.getElementById('srcs');for(const k of IDS.s
  document.getElementById('gaps').innerHTML=g.map(x=>`<li>${x}</li>`).join('');document.getElementById('built').textContent='Data last refreshed '+D.meta.built+'.'}
 
 
-function buildCapEffChart(){
- const d=D.capital_efficiency,S=d.series,box=document.getElementById('charts');
- const wbLink1='https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG';
- const wbLink2='https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS';
- const wbDate=d.release2&&d.release2.release_date?new Date(d.release2.release_date+'T00:00').toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'}):'n/a';
- const snzDate=d.release_date?new Date(d.release_date+'T00:00').toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'}):'n/a';
- box.insertAdjacentHTML('beforeend',`<div class="card full" id="card_capeff"><h3>Capital efficiency: 5-year rolling real GDP growth ÷ GFCF share of GDP (inverse ICOR)</h3><div class="cw"><canvas id="c_capeff"></canvas></div><p class="cite">Method: 5-yr mean real GDP growth ÷ 5-yr mean nominal GFCF (% GDP). Higher = more output growth per unit invested. Negative-growth years stay defined (ICOR diverges). NZ is Stats NZ year ended March (to 2025–26, 2014–26 revised). Comparison series are World Bank annual (USA to 2024; AUS, CHN to 2025). Sources: <a href="${d.release_url}">${d.release}</a> (${snzDate}); World Bank WDI <a href="${wbLink1}">GDP growth</a> &amp; <a href="${wbLink2}">GFCF % GDP</a> (${wbDate}).${D.meta.next_releases&&D.meta.next_releases.c_capeff?`<br>Next release: ${D.meta.next_releases.c_capeff}.`:''}</p></div>`);
- const pt=(s,lbl)=>s.filter(p=>+p[0].slice(0,4)>=1983).map(p=>{const y=+p[0].slice(0,4),m=p[0].slice(5,7);return{x:t(p[0]),y:p[1],lbl:m=='03'?`${y-4}–${String(y).slice(2)} Mar`:`${y-4}–${String(y).slice(2)}`}});
- const snz=pt(S['NZ (Stats NZ, Mar yrs)']);
- const lastDot=c=>c.dataIndex===snz.length-1?4:0;
- const dsList=[
-  ds('NZ (Stats NZ, Mar yrs)',snz,C.k,0,{borderWidth:2.6,pointStyle:'circle',pointRadius:lastDot,pointHoverRadius:lastDot,pointBorderWidth:0,pointHoverBorderWidth:0}),
-  ds('US (World Bank)',pt(S['US (World Bank)']),C.b,0,{borderWidth:2.2}),
-  ds('China (World Bank)',pt(S['China (World Bank)']),C.r,0,{borderWidth:2.2}),
-  ds('Australia (World Bank)',pt(S['Australia (World Bank)']),C.g,0,{borderWidth:2.2})
- ];
- CH['c_capeff']=new Chart(document.getElementById('c_capeff'),{type:'line',data:{datasets:dsList},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false,axis:'x'},
-  plugins:{legend:{labels:{boxWidth:12,font:{size:10}}},shade:false,tooltip:{callbacks:{title:items=>items.length?items[0].raw.lbl:'',label:i=>`${i.dataset.label}: ${fmt(i.parsed.y,3)} (${i.raw.lbl})`}}},
-  scales:{x:{type:'linear',min:1983,max:2027,ticks:{stepSize:5,callback:v=>Number.isInteger(v)&&v>=1985&&v<=2025?"'"+String(v).slice(2):'',font:{size:10},maxRotation:0,autoSkip:false},grid:{color:'#f0f0f0'}},
-   y:{title:{display:true,text:'efficiency (1 / ICOR)',font:{size:10}},ticks:{font:{size:10}},grid:{color:c=>c.tick&&c.tick.value===0?'#bbb':'#f0f0f0'}}}}});
-}
 
 Promise.all(IDS.map(k=>fetch('data/'+k+'.json').then(r=>r.json()).then(j=>D[k]=j)).concat([fetch('data/prev_projections.json').then(r=>r.ok?r.json():null).then(j=>D.prev_projections=j).catch(()=>null)])).then(()=>{
  base();buildControls();snapshot();thesis();sources();
  const box=document.getElementById('charts'),nr=D.meta.next_releases||{};
  if(HAS_CHART){
-  for(const[id,title,,keys,,,cls]of CHARTS){const extra=id==='c_rw'?'<p class="cite" id="rw_nzd" style="color:#444;margin-top:6px"></p>':'';const nxt=nr[id]?`<br>Next release: ${nr[id]}.`:'';box.insertAdjacentHTML('beforeend',`<div class="card ${cls||''}"><h3>${title}</h3><div class="cw"><canvas id="${id}"></canvas></div>${extra}<p class="cite">Source: ${keys.map(k=>`<a href="${D[k].release_url}">${D[k].release}</a>`).join('; ')}${nxt}</p></div>`);}
+  for(const[id,title,,keys,,,cls]of CHARTS){const extra=id==='c_rw'?'<p class="cite wrap" id="rw_nzd" style="color:#444;margin-top:6px"></p>':'';const nxt=nr[id]?`<p class="cite wrap" style="margin-top:2px">Next release: ${nr[id]}.</p>`:'';box.insertAdjacentHTML('beforeend',`<div class="card ${cls||''}"><h3>${title}</h3><div class="cw"><canvas id="${id}"></canvas></div>${extra}<p class="cite">Source: ${keys.map(k=>`<a href="${D[k].release_url}">${D[k].release}</a>`).join('; ')}</p>${nxt}</div>`);}
   for(const[id,,yl,,,y2]of CHARTS)mk(id,yl,y2);
-  buildCapEffChart();
  }else{
   box.innerHTML='<div class="card wide warn"><p style="margin:0">Charts could not render because Chart.js did not load from the CDN. The sliders and scenario tables still work; try a hard refresh to reload the charts.</p></div><p class="cite" id="rw_nzd" style="color:#444"></p>';
  }

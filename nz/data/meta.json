@@ -2,8 +2,7 @@
  "built": "2026-12-24",
  "failed_last_run": [],
  "gaps": [
-  "Work-visa approvals: monthly history before the current financial year and anything before 2016/17 are not in the INZ statistics pack (the Migration Data Explorer is an interactive app with no stable file URL).",
-  "Capital efficiency (World Bank WDI): 2025 GFCF % of GDP (NE.GDI.FTOT.ZS) is not yet published for NZL or USA (series end at 2024; AUS and CHN extend to 2025). Stats NZ official March-year series extends to year ended March 2026 (2014.03\u20132026.03 marked REVISED)."
+  "Work-visa approvals: monthly history before the current financial year and anything before 2016/17 are not in the INZ statistics pack (the Migration Data Explorer is an interactive app with no stable file URL)."
  ],
  "next_releases": {
   "c_mig": "22 Jan 2027 (Stats NZ International migration, Nov 2026)",
@@ -12,7 +11,6 @@
   "c_ca": "17 Mar 2027 (Stats NZ Balance of payments, Dec 2026 qtr)",
   "c_un": "3 Feb 2027 (Stats NZ Labour market, Dec 2026 qtr)",
   "c_sec": "15 Jan 2027 (Stats NZ Sector accounts, Sep 2026 qtr)",
-  "c_rw": "27 Jan 2027 (Stats NZ CPI, Dec 2026 qtr); 3 Feb 2027 (Stats NZ Labour market, Dec 2026 qtr)",
-  "c_capeff": "Nov 2027 (Stats NZ Annual national accounts, date TBA)"
+  "c_rw": "27 Jan 2027 (Stats NZ CPI, Dec 2026 qtr); 3 Feb 2027 (Stats NZ Labour market, Dec 2026 qtr)"
  }
 }
