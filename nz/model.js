@@ -72,7 +72,7 @@ function base(){const G=D.gdp_per_capita.series,pop=G['Implied population (m)'],
  const hc=D.housing_credit.series,nl=last(nom),pl=pop.find(p=>p[0]==nl[0])||last(pop);
  const debtGDP=at(hc['Housing lending ($b)'],nl[0])/(nl[1]*pl[1]/1000)*100;
  const W=D.wages.series;
- B={pop:last(pop),debt:debtGDP,u:last(D.unemployment.series['Unemployment rate'])[1],ca:last(D.current_account.series['Current account % GDP'])[1],
+ B={pop:last(pop),mig:last(D.migration.series['Net migration (12 months)'])[1],debt:debtGDP,u:last(D.unemployment.series['Unemployment rate'])[1],ca:last(D.current_account.series['Current account % GDP'])[1],
   ocr:last(D.ocr.series.OCR)[1],cpi:last(W['CPI inflation'])[1],c:last(hc['Annual growth (%)'])[1],h:last(D.house_prices.series['Annual % change'])[1],
   ng:(last(nom)[1]/nom[nom.length-2][1]-1)*100+(pop.length>4?(last(pop)[1]/pop[pop.length-5][1]-1)*100:0)}}
 
@@ -81,7 +81,8 @@ function base(){const G=D.gdp_per_capita.series,pop=G['Implied population (m)'],
 function modelV1(){const K=6,o=[];let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,ocrPrev:B.ocr,cpi:B.cpi,ng:B.ng};
  const pbar=1.4,mbar=0.9,ustar=4.5;
  for(let k=1;k<=K;k++){
-  const mr=V.mig/(s.pop*1e6)*100;                       // migration, % of population
+  const mig=k===1?0.5*B.mig+0.5*V.mig:V.mig;            // fade from latest reading to slider over 2 years
+  const mr=mig/(s.pop*1e6)*100;                         // migration, % of population
   const pg=E.nat+E.ePop*mr;                              // population growth
   const lp=V.prod+E.eAI*(V.ai-2.4)-E.dil*(pg-pbar);                       // productivity per head (potential)
   const gp=pg+lp;                                        // potential GDP growth
@@ -100,7 +101,7 @@ function modelV1(){const K=6,o=[];let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,
   const cpi=E.rho*s.cpi+(1-E.rho)*(2+E.mImp*(imp-2)+E.phi*(ustar-u)); // CPI (persistence rho)
   const w=2+lp-E.om*(u-ustar);const rw=w-cpi;            // wages, real wages
   const ng=g+cpi;const debt=s.debt*(1+c/100)/(1+ng/100);
-  const r={k,mr,pg,lp,gp,h,c,exD,X,g,gpc:g-pg,ca,du,u,twi,imp,cpi,w,rw,ng,debt,ddebt:debt-s.debt,pop:s.pop*(1+pg/100),dwell:s.pop*1e6*pg/100/E.hh};
+  const r={k,mig,mr,pg,lp,gp,h,c,exD,X,g,gpc:g-pg,ca,du,u,twi,imp,cpi,w,rw,ng,debt,ddebt:debt-s.debt,pop:s.pop*(1+pg/100),dwell:s.pop*1e6*pg/100/E.hh};
   o.push(r);s={pop:r.pop,debt,u,ca,ocrPrev:V.ocr,cpi,ng}}
  return o}
 
@@ -129,7 +130,7 @@ function modelV2(){const K=6,o=[];const b=v2base(),SA=D.sector_accounts.latest,x
  let s={pop:B.pop[1],debt:B.debt,u:B.u,ca:B.ca,ocrPrev:B.ocr,cpi:B.cpi,ng:B.ng,Ec:0,Tc:0,gap:0};
  const pbar=1.4,mbar=0.9,ustar=4.5,p={mImp:E.mImp,mInv:E.mInv,tau:E.tau,hs:E.hs};
  for(let k=1;k<=K;k++){
-  const mr=V.mig/(s.pop*1e6)*100,pg=E.nat+E.ePop*mr;
+  const mig=k===1?0.5*B.mig+0.5*V.mig:V.mig,mr=mig/(s.pop*1e6)*100,pg=E.nat+E.ePop*mr;
   const lp=V.prod+E.eAI*(V.ai-2.4)-E.dil*(pg-pbar),gp=pg+lp;
   const h=E.h0+E.eHm*(mr-mbar)+E.eHo*(V.ocr-3);
   const c=E.c0+E.cH*h+E.cO*V.ocr+E.cP*(pg-pbar);
@@ -151,15 +152,17 @@ function modelV2(){const K=6,o=[];const b=v2base(),SA=D.sector_accounts.latest,x
   const cpi=E.rho*s.cpi+(1-E.rho)*(2+E.mImp*(imp-2)+E.phi*(ustar-u));
   const w=2+lp-E.om*(u-ustar);const rw=w-cpi;
   const ng=g+cpi;const debt=s.debt*(1+c/100)/(1+ng/100);
-  const r=Object.assign({k,mr,pg,lp,gp,h,c,exD,X:gap,g,gpc:g-pg,du,u,twi,imp,cpi,w,rw,ng,debt,ddebt:debt-s.debt,pop:s.pop*(1+pg/100),dwell:s.pop*1e6*pg/100/E.hh,F,x},A);
+  const r=Object.assign({k,mig,mr,pg,lp,gp,h,c,exD,X:gap,g,gpc:g-pg,du,u,twi,imp,cpi,w,rw,ng,debt,ddebt:debt-s.debt,pop:s.pop*(1+pg/100),dwell:s.pop*1e6*pg/100/E.hh,F,x},A);
   o.push(r);s={pop:r.pop,debt,u,ca:A.ca,ocrPrev:V.ocr,cpi,ng,Ec,Tc,gap}}
  return o}
 function model(){return MV===1?modelV1():modelV2()}
 
 // ---------- Charts ----------
+const HAS_CHART=typeof Chart!=='undefined';
 const shade={id:'shade',beforeDraw(ch){const s=ch.options.plugins.shade;if(!s)return;const{ctx,chartArea:a,scales:{x}}=ch;const x0=Math.max(a.left,x.getPixelForValue(s.from));ctx.save();ctx.fillStyle='rgba(123,63,196,.07)';ctx.fillRect(x0,a.top,a.right-x0,a.bottom-a.top);ctx.restore()}};
-Chart.register(shade);
+if(HAS_CHART)Chart.register(shade);
 function ds(label,data,color,proj,extra={}){return Object.assign({label,data,legendDot:!!proj,borderColor:color,backgroundColor:color,borderWidth:proj?1.8:2,pointRadius:proj?(c=>c.raw&&c.raw.a?2:0):0,borderDash:proj?[6,4]:[],tension:0,spanGaps:true},extra)}
+function prevDs(key,rgba,extra={}){const P=D.prev_projections;if(!P||!P.curves||!P.curves[key])return null;return Object.assign({label:P.label||'Last month',data:P.curves[key],isPrev:true,borderColor:rgba,backgroundColor:rgba,borderWidth:1.2,pointRadius:0,borderDash:[3,3],tension:0,spanGaps:true},extra)}
 // Review comment (9 Dec 2026): scenario entries in each chart legend show a dot in the series colour, matching the dotted scenario lines.
 // Chart.js 4.4 can only switch a whole legend to point markers, so this plugin redraws just the scenario entries (datasets tagged legendDot by ds()).
 const legendDots={id:'legendDots',afterDraw(ch){const L=ch.legend;if(!L||!L.legendItems||!L.options.display)return;const ctx=ch.ctx,o=L.options.labels;
@@ -171,10 +174,10 @@ const legendDots={id:'legendDots',afterDraw(ch){const L=ch.legend;if(!L||!L.lege
   ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.fillRect(x-1.5,y-1.5,bw+3,bh+3);
   ctx.globalCompositeOperation='source-over';
   ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle=it.fillStyle||d.backgroundColor;ctx.fill();ctx.restore()})}};
-Chart.register(legendDots);
+if(HAS_CHART)Chart.register(legendDots);
 const CH={};
 function mk(id,yLab,y2){const c=new Chart(document.getElementById(id),{type:'line',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false,axis:'x'},
- plugins:{legend:{labels:{boxWidth:12,font:{size:10}}},shade:{from:2100},tooltip:{callbacks:{label:i=>i.dataset.label+': '+fmt(i.parsed.y,Math.abs(i.parsed.y)>=100?0:2)}}},
+ plugins:{legend:{labels:{boxWidth:12,font:{size:10},filter:(it,data)=>{const d=data.datasets[it.datasetIndex];return !(d&&d.skipLegend)}}},shade:{from:2100},tooltip:{callbacks:{label:i=>{if(i.raw&&i.raw.bn!=null)return `${i.dataset.label}: ${fmt(i.parsed.y,1)}% ($${fmt(i.raw.bn,2)}b in ${i.raw.m}, ÷ Jun GDP)`;return i.dataset.label+': '+fmt(i.parsed.y,Math.abs(i.parsed.y)>=100?0:2)}}}},
  scales:Object.assign({x:{type:'linear',min:2015,max:END,ticks:{stepSize:1,callback:v=>Number.isInteger(v)&&v<2031&&(v%2==1)?"'"+String(v).slice(2):'',font:{size:10},maxRotation:0,autoSkip:false},grid:{color:'#f0f0f0'}},y:{title:{display:!!yLab,text:yLab,font:{size:10}},ticks:{font:{size:10}},grid:{color:'#f0f0f0'}}},y2?{y2:{position:'right',title:{display:true,text:y2,font:{size:10}},ticks:{font:{size:10}},grid:{display:false}}}:{})}});CH[id]=c}
 // projection helpers: rate path (model value each year) and level path (compound from last datum)
 // Smooth bridge: cubic Hermite through the latest actual and the annual model points, sampled quarterly.
@@ -193,16 +196,23 @@ function cite(d){const r=d.release_date?new Date(d.release_date+'T00:00').toLoca
 function debtHist(){const G=D.gdp_per_capita.series,hc=D.housing_credit.series['Housing lending ($b)'];
  return G['Nominal GDP per capita, year ended ($)'].map(([p,v])=>{const c=at(hc,p),pp=at(G['Implied population (m)'],p);return c&&pp?[p,c/(v*pp/1000)*100]:null}).filter(Boolean)}
 function popYoy(){return yoy(D.gdp_per_capita.series['Implied population (m)'],4)}
+function monthlyDebtMarker(){const G=D.gdp_per_capita.series,nom=G['Nominal GDP per capita, year ended ($)'],pop=G['Implied population (m)'],hc=D.housing_credit.series['Housing lending ($b)'];
+ const nl=last(nom),pl=pop.find(p=>p[0]==nl[0])||last(pop),hl=last(hc);
+ if(!nl||!pl||!hl||hl[0]<=nl[0])return null;
+ const y=hl[1]/(nl[1]*pl[1]/1000)*100;
+ return{label:'Monthly RBNZ lending (÷ Jun GDP)',data:[{x:t(hl[0]),y,m:hl[0],bn:hl[1]}],borderColor:C.o,backgroundColor:'#fff',borderWidth:2,pointRadius:5,pointHoverRadius:6,pointStyle:'circle',showLine:false,borderDash:[]}}
 const CHARTS=[
- ['c_mig','Net migration, 12-month total (people)','people',['migration'],M=>{const s=D.migration.series['Net migration (12 months)'];return[ds('Net migration',xy(s),C.b),ds('Scenario',pr(s,M,()=>V.mig),C.b,1)]}],
- ['c_debt','Mortgage debt (% of GDP, left) and house prices (index, right)','% GDP',['housing_credit','house_prices'],M=>{const s=debtHist(),h=D.house_prices.series['House price index'];return[ds('Mortgage debt / GDP',xy(s),C.r),ds('House prices',xy(h),C.grey||'#999',0,{yAxisID:'y2',borderWidth:1.2}),ds('Debt scenario',pr(s,M,r=>r.debt),C.r,1),ds('HPI scenario',pl(h,M,r=>r.h),'#999',1,{yAxisID:'y2'})]},'HPI'],
- ['c_gpc','Real GDP per head (quarterly, chain-volume NZ$)','NZ$',['gdp_per_capita'],M=>{const s=D.gdp_per_capita.series['Real GDP per capita'];return[ds('Real GDP per head',xy(s),C.g),ds('Scenario',pl(s,M,r=>r.gpc),C.g,1)]}],
- ['c_ca','Current account balance (% of GDP)','% GDP',['current_account'],M=>{const s=D.current_account.series['Current account % GDP'];return[ds('Current account',xy(s),C.k),ds('Scenario',pr(s,M,r=>r.ca),C.k,1)]}],
- ['c_un','Unemployment rate (%)','%',['unemployment'],M=>{const s=D.unemployment.series['Unemployment rate'];return[ds('Unemployment',xy(s),C.r),ds('Scenario',pr(s,M,r=>r.u),C.r,1)]}],
+ ['c_mig','Net migration, 12-month total (people)','people',['migration'],M=>{const s=D.migration.series['Net migration (12 months)'],o=[ds('Net migration',xy(s),C.b),ds('Scenario',pr(s,M,r=>r.mig),C.b,1)],p=prevDs('c_mig','rgba(47,111,181,.32)');if(p)o.push(p);return o}],
+ ['c_debt','Mortgage debt (% of GDP, left) and house prices (index, right)','% GDP',['housing_credit','house_prices'],M=>{const s=debtHist(),h=D.house_prices.series['House price index'],o=[ds('Mortgage debt / GDP',xy(s),C.r),ds('House prices',xy(h),C.grey||'#999',0,{yAxisID:'y2',borderWidth:1.2}),ds('Debt scenario',pr(s,M,r=>r.debt),C.r,1),ds('HPI scenario',pl(h,M,r=>r.h),'#999',1,{yAxisID:'y2'})],mkM=monthlyDebtMarker(),p=prevDs('c_debt','rgba(192,57,43,.32)');if(mkM)o.push(mkM);if(p)o.push(p);return o},'HPI'],
+ ['c_gpc','Real GDP per head (quarterly, chain-volume NZ$)','NZ$',['gdp_per_capita'],M=>{const s=D.gdp_per_capita.series['Real GDP per capita'],o=[ds('Real GDP per head',xy(s),C.g),ds('Scenario',pl(s,M,r=>r.gpc),C.g,1)],p=prevDs('c_gpc','rgba(46,139,87,.32)');if(p)o.push(p);return o}],
+ ['c_ca','Current account balance (% of GDP)','% GDP',['current_account'],M=>{const s=D.current_account.series['Current account % GDP'],o=[ds('Current account',xy(s),C.k),ds('Scenario',pr(s,M,r=>r.ca),C.k,1)],p=prevDs('c_ca','rgba(17,17,17,.28)');if(p)o.push(p);return o}],
+ ['c_un','Unemployment rate (%)','%',['unemployment'],M=>{const s=D.unemployment.series['Unemployment rate'],o=[ds('Unemployment',xy(s),C.r),ds('Scenario',pr(s,M,r=>r.u),C.r,1)],p=prevDs('c_un','rgba(192,57,43,.32)');if(p)o.push(p);return o}],
  ['c_sec','Sector balances: net lending, % of GDP (year ended); they sum to the current account','% GDP',['sector_accounts','current_account'],M=>{const S=D.sector_accounts.series,dis=S['statistical discrepancy (% GDP)'],h=S['households net lending (% GDP)'],gv=S['government net lending (% GDP)'],bz=S['business net lending (% GDP)'].map((p,i)=>[p[0],p[1]-dis[i][1]]),ca=D.current_account.series['Current account % GDP'].filter(p=>p[0]>='2017-03');
   const o=[ds('Households',xy(h),C.b),ds('Business (incl. statistical discrepancy)',xy(bz),C.o),ds('Government',xy(gv),C.r),ds('Current account',xy(ca),C.k,0,{borderWidth:1.2})];
-  if(M[0]&&M[0].Bh!=null)o.push(ds('Households scenario',pr(h,M,r=>r.Bh),C.b,1),ds('Business scenario',pr(bz,M,r=>r.Bb),C.o,1),ds('Government scenario',pr(gv,M,r=>r.Bg),C.r,1));return o},null,'wide'],
- ['c_rw','Real wage growth (annual %)','%',['wages'],M=>{const r=D.wages.series['Real wage growth (QES - CPI)'];return[ds('Real wage growth',xy(r),C.k),ds('Scenario',pr(r,M,q=>q.rw),C.k,1)]},null,'wide']];
+  if(M[0]&&M[0].Bh!=null)o.push(ds('Households scenario',pr(h,M,r=>r.Bh),C.b,1),ds('Business scenario',pr(bz,M,r=>r.Bb),C.o,1),ds('Government scenario',pr(gv,M,r=>r.Bg),C.r,1));
+  const ph=prevDs('c_sec_h','rgba(47,111,181,.32)'),pb=prevDs('c_sec_b','rgba(217,140,31,.32)',{skipLegend:true}),pg=prevDs('c_sec_g','rgba(192,57,43,.32)',{skipLegend:true});
+  if(ph)o.push(ph);if(pb)o.push(pb);if(pg)o.push(pg);return o},null,'wide'],
+ ['c_rw','Real wage growth (annual %)','%',['wages'],M=>{const r=D.wages.series['Real wage growth (QES - CPI)'],o=[ds('Real wage growth',xy(r),C.k),ds('Scenario',pr(r,M,q=>q.rw),C.k,1)],p=prevDs('c_rw','rgba(17,17,17,.28)');if(p)o.push(p);return o},null,'wide']];
 // ---------- Annual history (June years) ----------
 function hist(){const J=(s,y)=>at(s,y+'-06');const dh=debtHist();const out=[];
  for(let y=2016;y<=2026;y++){const d=J(dh,y),d0=J(dh,y-1),u=J(D.unemployment.series['Unemployment rate'],y),u0=J(D.unemployment.series['Unemployment rate'],y-1);
@@ -222,7 +232,8 @@ function renderV2(M,y0){const b=v2base(),B0={h:b.sh-b.ih,b:b.sb-b.ib,g:b.sg-b.ig
  document.getElementById('adjtxt').innerHTML=`By ${y0+4}: current account <b>${fmt(L.ca)}% of GDP</b> = households ${sg(L.Bh)} + business ${sg(L.Bb)} + government ${sg(L.Bg)}. Since the latest data the current account moves ${sg(dca)}pp: households ${sg(dh)}, business ${sg(db)}, government ${sg(dg)}; mortgage debt/GDP ${sg(cum[0])}pp, unemployment ${sg(cum[1])}pp. The change runs through ${path}. The sector balances always add up to the current account.`;
  const d=document.getElementById('adjdef');if(d)d.innerHTML='Balances are saving minus investment by sector, % of GDP (model v2). They add up to the current account every year. <i>Largest borrower</i> is the sector with the biggest deficit; when the current account is in deficit, at least one sector must be borrowing. Path 1: household balance falls 0.5pp or more while debt/GDP rises 2pp or more over four years. Path 2: unemployment rises 0.5pp or more while private (household + business) saving rises. <a href="?model=v1">Show the previous model (v1)</a>.'}
 function render(){const M=model();
- for(const[id,,,,fn]of CHARTS){const c=CH[id];c.data.datasets=fn(M);const p=c.data.datasets.find(x=>x.borderDash.length);c.options.plugins.shade.from=p?p.data[0].x:2100;c.update()}
+ if(HAS_CHART)for(const[id,,,,fn]of CHARTS){const c=CH[id];if(!c)continue;c.data.datasets=fn(M);const p=c.data.datasets.find(x=>x.borderDash&&x.borderDash.length&&!x.isPrev);c.options.plugins.shade.from=p?p.data[0].x:2100;c.update()}
+ const nzdEl=document.getElementById('rw_nzd');if(nzdEl&&M.length){const r1=M[0],twi4=M.slice(0,4).reduce((a,r)=>a+r.twi,0),cpiImp=E.mImp*(r1.imp-2),rwImp=-cpiImp;const bill=(MV===2&&r1.x&&r1.x.xfx!=null)?` · household import bill ${sg(r1.x.xfx,2)}% GDP`:'';nzdEl.innerHTML=`<b>NZD import-cost channel (scenario):</b> TWI yr 1 ${sg(r1.twi,1)}% (4-yr ${sg(twi4,1)}%) → import prices ${fmt(r1.imp,1)}%/yr → direct CPI effect ${sg(cpiImp,2)}pp (${sg(rwImp,2)}pp on real wages; pass-through ${fmt(E.pt,2)}, import share ${fmt(E.mImp,2)}${bill}).`}
  const y0=Math.floor(t(last(D.unemployment.series['Unemployment rate'])[0]));
  // adjustment (model)
  if(MV===2){renderV2(M,y0)}else{
@@ -308,7 +319,7 @@ function buildCapEffChart(){
  const wbLink2='https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS';
  const wbDate=d.release2&&d.release2.release_date?new Date(d.release2.release_date+'T00:00').toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'}):'n/a';
  const snzDate=d.release_date?new Date(d.release_date+'T00:00').toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'}):'n/a';
- box.insertAdjacentHTML('beforeend',`<div class="card full" id="card_capeff"><h3>Capital efficiency: 5-year rolling real GDP growth ÷ GFCF share of GDP (inverse ICOR)</h3><div class="cw"><canvas id="c_capeff"></canvas></div><p class="cite">Method: 5-yr mean real GDP growth ÷ 5-yr mean nominal GFCF (% GDP). Higher = more output growth per unit invested. Negative-growth years stay defined (ICOR diverges). NZ is Stats NZ year ended March (to 2025–26, 2014–26 revised). Comparison series are World Bank annual (USA, CHN to 2024; AUS to 2025). Sources: <a href="${d.release_url}">${d.release}</a> (${snzDate}); World Bank WDI <a href="${wbLink1}">GDP growth</a> &amp; <a href="${wbLink2}">GFCF % GDP</a> (${wbDate}).</p></div>`);
+ box.insertAdjacentHTML('beforeend',`<div class="card full" id="card_capeff"><h3>Capital efficiency: 5-year rolling real GDP growth ÷ GFCF share of GDP (inverse ICOR)</h3><div class="cw"><canvas id="c_capeff"></canvas></div><p class="cite">Method: 5-yr mean real GDP growth ÷ 5-yr mean nominal GFCF (% GDP). Higher = more output growth per unit invested. Negative-growth years stay defined (ICOR diverges). NZ is Stats NZ year ended March (to 2025–26, 2014–26 revised). Comparison series are World Bank annual (USA to 2024; AUS, CHN to 2025). Sources: <a href="${d.release_url}">${d.release}</a> (${snzDate}); World Bank WDI <a href="${wbLink1}">GDP growth</a> &amp; <a href="${wbLink2}">GFCF % GDP</a> (${wbDate}).${D.meta.next_releases&&D.meta.next_releases.c_capeff?`<br>Next release: ${D.meta.next_releases.c_capeff}.`:''}</p></div>`);
  const pt=(s,lbl)=>s.filter(p=>+p[0].slice(0,4)>=1983).map(p=>{const y=+p[0].slice(0,4),m=p[0].slice(5,7);return{x:t(p[0]),y:p[1],lbl:m=='03'?`${y-4}–${String(y).slice(2)} Mar`:`${y-4}–${String(y).slice(2)}`}});
  const snz=pt(S['NZ (Stats NZ, Mar yrs)']);
  const lastDot=c=>c.dataIndex===snz.length-1?4:0;
@@ -324,11 +335,16 @@ function buildCapEffChart(){
    y:{title:{display:true,text:'efficiency (1 / ICOR)',font:{size:10}},ticks:{font:{size:10}},grid:{color:c=>c.tick&&c.tick.value===0?'#bbb':'#f0f0f0'}}}}});
 }
 
-Promise.all(IDS.map(k=>fetch('data/'+k+'.json').then(r=>r.json()).then(j=>D[k]=j))).then(()=>{
- base();const box=document.getElementById('charts');
- for(const[id,title,,keys,,,cls]of CHARTS)box.insertAdjacentHTML('beforeend',`<div class="card ${cls||''}"><h3>${title}</h3><div class="cw"><canvas id="${id}"></canvas></div><p class="cite">Source: ${keys.map(k=>`<a href="${D[k].release_url}">${D[k].release}</a>`).join('; ')}</p></div>`);
- for(const[id,,yl,,,y2]of CHARTS)mk(id,yl,y2);
- buildCapEffChart();
- buildControls();snapshot();thesis();sources();render();
+Promise.all(IDS.map(k=>fetch('data/'+k+'.json').then(r=>r.json()).then(j=>D[k]=j)).concat([fetch('data/prev_projections.json').then(r=>r.ok?r.json():null).then(j=>D.prev_projections=j).catch(()=>null)])).then(()=>{
+ base();buildControls();snapshot();thesis();sources();
+ const box=document.getElementById('charts'),nr=D.meta.next_releases||{};
+ if(HAS_CHART){
+  for(const[id,title,,keys,,,cls]of CHARTS){const extra=id==='c_rw'?'<p class="cite" id="rw_nzd" style="color:#444;margin-top:6px"></p>':'';const nxt=nr[id]?`<br>Next release: ${nr[id]}.`:'';box.insertAdjacentHTML('beforeend',`<div class="card ${cls||''}"><h3>${title}</h3><div class="cw"><canvas id="${id}"></canvas></div>${extra}<p class="cite">Source: ${keys.map(k=>`<a href="${D[k].release_url}">${D[k].release}</a>`).join('; ')}${nxt}</p></div>`);}
+  for(const[id,,yl,,,y2]of CHARTS)mk(id,yl,y2);
+  buildCapEffChart();
+ }else{
+  box.innerHTML='<div class="card wide warn"><p style="margin:0">Charts could not render because Chart.js did not load from the CDN. The sliders and scenario tables still work; try a hard refresh to reload the charts.</p></div><p class="cite" id="rw_nzd" style="color:#444"></p>';
+ }
+ render();
  document.getElementById('reset').onclick=()=>{for(const k in DEF){V[k]=DEF[k];document.getElementById('i_'+k).value=DEF[k]}for(const k in EDEF){E[k]=EDEF[k];document.getElementById('i_e_'+k).value=EDEF[k]}render()};
 }).catch(e=>{document.getElementById('charts').textContent='Failed to load data: '+e;console.error(e)});
